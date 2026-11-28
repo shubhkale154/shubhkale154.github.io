@@ -1429,11 +1429,6 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <label for="cv-local-file-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-lab-500 transition-colors">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"></path>
-                        </svg>
-                    </label>
                     <a id="cv-modal-newtab-link" href="./Shubham%20Kale%20-%20CV%201.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-lab-500 transition-colors">
                         <span>Open Tab</span>
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1461,9 +1456,6 @@
                     <p class="font-semibold">PDF binary not detected beside this preview at <code class="font-mono px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60">./Shubham Kale - CV 1.pdf</code>.</p>
                     <p class="mt-1 text-xs opacity-90">Your complete CV content is ready right here under <strong>Full Formatted CV</strong> (and prints/saves cleanly as PDF).</p>
                 </div>
-                <label for="cv-local-file-input" class="shrink-0 cursor-pointer inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-900 dark:bg-amber-400 text-white dark:text-slate-950 font-semibold text-xs hover:opacity-90 transition-opacity">
-                    Choose PDF File
-                </label>
             </div>
 
             <!-- Live Embedded PDF Viewer Panel -->
@@ -2814,7 +2806,6 @@
             const cvTabPdf = document.getElementById('cv-tab-pdf');
             const cvTabSummary = document.getElementById('cv-tab-summary');
             const cvMissingBanner = document.getElementById('cv-missing-banner');
-            const cvFileInput = document.getElementById('cv-local-file-input');
             const cvSourceStatus = document.getElementById('cv-source-status');
             const cvFilenameBadge = document.getElementById('cv-modal-filename-badge');
             const cvNewTabLink = document.getElementById('cv-modal-newtab-link');
