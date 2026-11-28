@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham | Pharmaceutical Chemistry, AI Drug Discovery &amp; Bioengineering</title>
+    <meta name="description" content="Academic and research portfolio of Shubham, B.Tech Pharmaceutical Chemistry undergraduate at ICT Mumbai bridging generative AI drug design, organic synthesis, biocatalysis, and continuous flow reactor engineering.">
+
+    <!-- Google Fonts: Inter (Primary UI/Editorial) & JetBrains Mono (Technical Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration for Theme, Typography & Custom Accents -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        lab: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* =====================================================================
+           1. FULL-PAGE PAPER DESIGN SHADER LAYER & ATMOSPHERIC SHADES
+           Extends seamlessly behind every section through the end of the footer.
+           ===================================================================== */
+        #page-shader {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            transition: opacity 600ms ease;
+        }
+
+        #page-shader-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(60vw 60vh at var(--shader-spot-x, 22%) var(--shader-spot-y, 20%), rgba(20, 184, 166, 0.14), transparent 68%),
+                radial-gradient(55vw 55vh at calc(100% - var(--shader-spot-x, 22%)) calc(100% - var(--shader-spot-y, 20%)), rgba(99, 102, 241, 0.13), transparent 70%);
+            transition: opacity 500ms ease;
+        }
+
+        .dark #page-shader-ambient {
+            background:
+                radial-gradient(60vw 60vh at var(--shader-spot-x, 22%) var(--shader-spot-y, 20%), rgba(45, 212, 191, 0.16), transparent 68%),
+                radial-gradient(55vw 55vh at calc(100% - var(--shader-spot-x, 22%)) calc(100% - var(--shader-spot-y, 20%)), rgba(129, 140, 248, 0.16), transparent 70%);
+        }
+
+        /* =====================================================================
+           2. SCROLL-CRAFT CHOREOGRAPHY ENGINE STYLES
+           Smooth progress rail, velocity-reactive tilt, depth staging & reveals.
+           ===================================================================== */
+        :root {
+            --sc-global-progress: 0;
+            --sc-velocity: 0;
+            --sc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #sc-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 100%;
+            transform-origin: left center;
+            transform: scaleX(var(--sc-global-progress, 0));
+            background: linear-gradient(90deg, #14b8a6 0%, #3b82f6 50%, #a855f7 100%);
+            z-index: 60;
+            pointer-events: none;
+            will-change: transform;
+        }
+
+        /* Scroll-Craft Reveal Choreography */
+        [data-sc-reveal] {
+            opacity: 0;
+            transform: translate3d(0, 34px, 0) scale(0.975);
+            filter: blur(4px);
+            transition:
+                opacity 760ms var(--sc-ease),
+                transform 860ms var(--sc-ease),
+                filter 760ms var(--sc-ease);
+            transition-delay: var(--sc-delay, 0ms);
+            will-change: opacity, transform, filter;
+        }
+
+        [data-sc-reveal].sc-in-view {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+            filter: blur(0px);
+        }
+
+        /* Scroll-Craft Kinetic Parallax Layer */
+        [data-sc-parallax] {
+            transform: translate3d(0, var(--sc-y, 0px), 0);
+            will-change: transform;
+        }
+
+        /* Scroll-Craft Section Depth Staging */
+        [data-sc-stage] {
+            transform: perspective(1200px) translate3d(0, var(--sc-stage-y, 0px), 0) rotateX(var(--sc-stage-tilt, 0deg));
+            transform-origin: center top;
+            will-change: transform;
+        }
+
+        /* Right-side Scroll-Craft Chapter Waypoint Rail (Desktop) */
+        .sc-rail-dot {
+            transition: transform 280ms var(--sc-ease), background-color 280ms ease, height 280ms var(--sc-ease);
+        }
+
+        .sc-rail-dot[data-active="true"] {
+            height: 1.5rem;
+            background-color: #14b8a6;
+            box-shadow: 0 0 14px rgba(20, 184, 166, 0.55);
+        }
+
+        /* =====================================================================
+           3. DNA A FLOATING INTERACTIVE DESIGN ELEMENT (ABOVE DNA STRUCTURE)
+           Frameless, scroll-reactive helix floating over the shader backdrop.
+           ===================================================================== */
+        .dna-floating-wrap {
+            position: relative;
+            z-index: 20;
+            transform: translate3d(0, var(--dna-y, 0px), 0);
+            will-change: transform;
+        }
+
+        .dna-decor {
+            position: relative;
+            width: 100%;
+            height: 215px;
+            background: transparent;
+            cursor: grab;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+            filter: drop-shadow(0 12px 28px rgba(41, 121, 255, 0.14));
+            transition: filter 300ms ease, transform 300ms var(--sc-ease);
+        }
+
+        .dna-decor:hover,
+        .dna-decor.is-interacting {
+            filter: drop-shadow(0 14px 36px rgba(156, 106, 222, 0.28));
+        }
+
+        .dna-decor:active {
+            cursor: grabbing;
+        }
+
+        .dna-decor canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .dna-float-hint {
+            position: absolute;
+            left: 50%;
+            bottom: 0.4rem;
+            transform: translate(-50%, 6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 280ms ease, transform 280ms var(--sc-ease);
+        }
+
+        .dna-decor:hover .dna-float-hint,
+        .dna-decor.is-interacting .dna-float-hint {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @media (max-width: 640px) {
+            .dna-decor {
+                height: 165px;
+            }
+        }
+
+        /* =====================================================================
+           4. SCIENTIFIC BACKGROUND ILLUSTRATIONS (MOLECULE, VERTICAL DNA, PROTEIN)
+           ===================================================================== */
+        .scroll-science-art {
+            position: absolute;
+            z-index: 0;
+            width: clamp(130px, 22vw, 290px);
+            height: auto;
+            color: #0f766e;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate3d(0, calc(18px + var(--scroll-parallax, 0px)), 0) rotate(var(--scroll-rotation, 0deg)) scale(0.94);
+            transition: opacity 700ms ease, transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+            filter: drop-shadow(0 10px 24px rgba(20, 184, 166, 0.12));
+        }
+
+        .dark .scroll-science-art {
+            color: #5eead4;
+            filter: drop-shadow(0 10px 24px rgba(45, 212, 191, 0.14));
+        }
+
+        .scroll-science-art.is-visible {
+            opacity: 0.22;
+            transform: translate3d(0, var(--scroll-parallax, 0px), 0) rotate(var(--scroll-rotation, 0deg)) scale(1);
+        }
+
+        .dark .scroll-science-art.is-visible {
+            opacity: 0.19;
+        }
+
+        .scroll-art--molecule {
+            top: 17%;
+            right: 3%;
+            width: clamp(180px, 25vw, 320px);
+        }
+
+        .scroll-art--dna {
+            top: 1%;
+            right: max(1.5rem, calc((100vw - 1200px) / 2));
+            width: clamp(100px, 13vw, 170px);
+        }
+
+        .scroll-art--protein {
+            top: 1%;
+            right: 1%;
+            width: clamp(150px, 20vw, 250px);
+        }
+
+        @media (max-width: 640px) {
+            .scroll-art--molecule {
+                top: 28%;
+                right: -1.5rem;
+                width: 170px;
+            }
+            .scroll-art--dna {
+                top: 1%;
+                right: -0.75rem;
+                width: 75px;
+            }
+            .scroll-art--protein {
+                top: 1%;
+                right: -0.5rem;
+                width: 112px;
+            }
+        }
+
+        /* =====================================================================
+           5. FLOATING INTERACTIVE BIOACTIVE MOLECULES (SCROLL DESIGN ELEMENTS)
+           Ambient skeletal structures that drift with scroll and respond to
+           hover, touch, 3D tilt, ripple burst, and click-to-inspect.
+           ===================================================================== */
+        .floating-molecule {
+            position: absolute;
+            z-index: 20;
+            width: clamp(148px, 15.5vw, 224px);
+            padding: 0.35rem;
+            border: none;
+            background: transparent;
+            color: var(--compound-accent, #0f766e);
+            opacity: 0.44;
+            cursor: pointer;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            transform-style: preserve-3d;
+            transform:
+                translate3d(var(--fm-x, 0px), var(--fm-y, 0px), 0)
+                rotate(var(--fm-rot, 0deg))
+                perspective(850px)
+                rotateX(var(--tilt-x, 0deg))
+                rotateY(var(--tilt-y, 0deg))
+                scale(var(--fm-scale, 1));
+            transition:
+                opacity 320ms ease,
+                filter 320ms ease,
+                transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+            filter: drop-shadow(0 8px 18px var(--compound-glow, rgba(20, 184, 166, 0.16)));
+            will-change: transform, opacity;
+        }
+
+        .dark .floating-molecule {
+            opacity: 0.38;
+        }
+
+        .floating-molecule:hover,
+        .floating-molecule:focus-visible,
+        .floating-molecule.is-interacting {
+            z-index: 30;
+            opacity: 1;
+            --fm-scale: 1.1;
+            outline: none;
+            filter: drop-shadow(0 14px 28px var(--compound-glow, rgba(20, 184, 166, 0.36)));
+        }
+
+        .floating-molecule.is-interacting {
+            transition:
+                opacity 200ms ease,
+                filter 200ms ease,
+                transform 65ms linear;
+        }
+
+        .floating-molecule svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            overflow: visible;
+        }
+
+        /* Floating Compound Label Pill (reveals smoothly on hover/focus/touch) */
+        .fm-label {
+            position: absolute;
+            left: 50%;
+            bottom: -0.55rem;
+            transform: translate(-50%, 6px) scale(0.95);
+            opacity: 0;
+            white-space: nowrap;
+            pointer-events: none;
+            transition: opacity 240ms ease, transform 260ms var(--sc-ease);
+        }
+
+        .floating-molecule:hover .fm-label,
+        .floating-molecule:focus-visible .fm-label,
+        .floating-molecule.is-interacting .fm-label {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+        }
+
+        /* Desktop Placement Anchors Around Section Edges */
+        .fm-pos-tr {
+            top: 0.75rem;
+            right: -0.5rem;
+        }
+        .fm-pos-bl {
+            bottom: -0.75rem;
+            left: -0.5rem;
+        }
+        .fm-pos-tl {
+            top: 0.75rem;
+            left: -0.5rem;
+        }
+        .fm-pos-ml {
+            top: 38%;
+            left: max(0.5rem, calc((100vw - 1380px) / 2));
+        }
+        .fm-pos-mr {
+            top: 24%;
+            right: max(2.75rem, calc((100vw - 1360px) / 2));
+        }
+        .fm-pos-br {
+            top: 0.75rem;
+            right: -0.5rem;
+        }
+
+        @media (min-width: 1280px) {
+            .fm-pos-tr {
+                top: 1.5rem;
+                right: -5.25rem;
+            }
+            .fm-pos-bl {
+                bottom: 0rem;
+                left: -5.75rem;
+            }
+            .fm-pos-tl {
+                top: 2rem;
+                left: -5.75rem;
+            }
+            .fm-pos-br {
+                top: 1.5rem;
+                right: -5.25rem;
+            }
+        }
+
+        /* Compact Mobile & Tablet Corner Placement (Unobtrusive & Tappable) */
+        @media (max-width: 1023px) {
+            .floating-molecule {
+                width: 118px;
+                opacity: 0.34;
+            }
+            .dark .floating-molecule {
+                opacity: 0.30;
+            }
+            .fm-pos-tr,
+            .fm-pos-br {
+                top: 0.65rem;
+                right: 0.5rem;
+            }
+            .fm-pos-bl {
+                bottom: 0.35rem;
+                right: 0.5rem;
+                left: auto;
+            }
+            .fm-pos-tl {
+                top: 0.65rem;
+                right: 0.5rem;
+                left: auto;
+            }
+            .fm-pos-ml {
+                bottom: 0.5rem;
+                left: 0.5rem;
+                top: auto;
+            }
+            .fm-pos-mr {
+                top: 0.65rem;
+                right: 0.5rem;
+            }
+        }
+
+        /* Animated bond electron-flow overlay */
+        .mol-bond {
+            transition: stroke 260ms ease, stroke-width 260ms ease, filter 260ms ease;
+        }
+
+        .mol-bond-flow {
+            stroke-dasharray: 8 18;
+            stroke-dashoffset: 0;
+            opacity: 0.35;
+            transition: opacity 260ms ease;
+            animation: electronFlow 3.4s linear infinite;
+        }
+
+        .floating-molecule:hover .mol-bond-flow,
+        .floating-molecule:focus-visible .mol-bond-flow,
+        .floating-molecule.is-interacting .mol-bond-flow,
+        #cmodal-svg-host .mol-bond-flow {
+            opacity: 1;
+            animation-duration: 1.35s;
+        }
+
+        /* Heteroatom & pharmacophore nodes */
+        .mol-atom-node {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 240ms cubic-bezier(0.2, 0.9, 0.3, 1.3), filter 260ms ease;
+        }
+
+        .floating-molecule:hover .mol-atom-node,
+        .floating-molecule:focus-visible .mol-atom-node,
+        .floating-molecule.is-interacting .mol-atom-node,
+        #cmodal-svg-host .mol-atom-node {
+            transform: scale(1.18);
+            filter: drop-shadow(0 0 6px var(--compound-accent, #14b8a6));
+        }
+
+        .mol-halo {
+            transform-box: fill-box;
+            transform-origin: center;
+            opacity: 0.14;
+            transition: opacity 300ms ease, transform 400ms ease;
+        }
+
+        .floating-molecule:hover .mol-halo,
+        .floating-molecule:focus-visible .mol-halo,
+        .floating-molecule.is-interacting .mol-halo,
+        #cmodal-svg-host .mol-halo {
+            opacity: 0.45;
+            animation: pharmacophorePulse 2.0s ease-in-out infinite;
+        }
+
+        /* Tap/Click Ripple Burst on Floating Molecule */
+        .compound-ripple {
+            position: absolute;
+            border-radius: 9999px;
+            pointer-events: none;
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleExpand 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            border: 2px solid var(--compound-accent, #14b8a6);
+            background: radial-gradient(circle, var(--compound-glow, rgba(20, 184, 166, 0.28)) 0%, transparent 70%);
+        }
+
+        @keyframes electronFlow {
+            to {
+                stroke-dashoffset: -52;
+            }
+        }
+
+        @keyframes pharmacophorePulse {
+            0%, 100% {
+                transform: scale(0.92);
+                opacity: 0.28;
+            }
+            50% {
+                transform: scale(1.24);
+                opacity: 0.65;
+            }
+        }
+
+        @keyframes rippleExpand {
+            0% {
+                width: 12px;
+                height: 12px;
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            100% {
+                width: 220px;
+                height: 220px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.25);
+            }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .mol-float {
+            animation: gentleFloat 5.4s ease-in-out infinite;
+        }
+
+        /* Reduced motion accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            [data-sc-reveal],
+            [data-sc-reveal].sc-in-view {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+                transition: none !important;
+            }
+            [data-sc-parallax],
+            [data-sc-stage],
+            .dna-floating-wrap,
+            .scroll-science-art,
+            .scroll-science-art.is-visible,
+            .floating-molecule,
+            .mol-float {
+                transform: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+            .scroll-science-art,
+            .scroll-science-art.is-visible {
+                opacity: 0.14;
+            }
+        }
+    </style>
+
+    <!-- Prevent Theme Flash on Initial Load -->
+    <script>
+        (function () {
+            try {
+                const stored = localStorage.getItem('shubham-portfolio-theme');
+                const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (stored === 'dark' || (!stored && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (err) {
+                // Fallback gracefully if localStorage is restricted in embedded frames
+            }
+        })();
+    </script>
+</head>
+<body class="bg-stone-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-lab-500/20 selection:text-lab-700 dark:selection:text-lab-200 overflow-x-hidden transition-colors duration-300 relative min-h-screen">
+
+    <!-- ==================== FULL-PAGE PAPER DESIGN SHADER LAYER (TOP TO END OF FOOTER) ==================== -->
+    <div id="page-shader" aria-hidden="true" class="opacity-65 dark:opacity-75 bg-gradient-to-br from-teal-100 via-sky-100 to-indigo-100 dark:from-teal-950 dark:via-slate-900 dark:to-indigo-950"></div>
+    <div id="page-shader-ambient" aria-hidden="true"></div>
+
+    <!-- ==================== SCROLL-CRAFT TOP PROGRESS BAR ==================== -->
+    <div id="sc-progress-bar" aria-hidden="true"></div>
+
+    <!-- ==================== SCROLL-CRAFT SIDE CHAPTER RAIL (DESKTOP) ==================== -->
+    <aside aria-label="Section Scroll Waypoints" class="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-2.5 p-2 rounded-full bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/70 dark:border-slate-800/70 shadow-sm">
+        <a href="#top" data-sc-rail="top" title="Top / Overview" class="sc-rail-dot w-2 h-2 rounded-full bg-slate-400/70 hover:bg-lab-500" data-active="true"></a>
+        <a href="#pillars" data-sc-rail="pillars" title="01 // Scientific Identity" class="sc-rail-dot w-2 h-2 rounded-full bg-slate-400/70 hover:bg-lab-500"></a>
+        <a href="#projects" data-sc-rail="projects" title="02 // Research & Lab Work" class="sc-rail-dot w-2 h-2 rounded-full bg-slate-400/70 hover:bg-lab-500"></a>
+        <a href="#training" data-sc-rail="training" title="03 // Education & AI Training" class="sc-rail-dot w-2 h-2 rounded-full bg-slate-400/70 hover:bg-lab-500"></a>
+        <a href="#manuscripts" data-sc-rail="manuscripts" title="04 // Manuscripts" class="sc-rail-dot w-2 h-2 rounded-full bg-slate-400/70 hover:bg-lab-500"></a>
+        <a href="#skills" data-sc-rail="skills" title="05 // Toolkit" class="sc-rail-dot w-2 h-2 rounded-full bg-slate-400/70 hover:bg-lab-500"></a>
+        <a href="#leadership" data-sc-rail="leadership" title="06 // Leadership" class="sc-rail-dot w-2 h-2 rounded-full bg-slate-400/70 hover:bg-lab-500"></a>
+        <a href="#contact" data-sc-rail="contact" title="07 // Contact" class="sc-rail-dot w-2 h-2 rounded-full bg-slate-400/70 hover:bg-lab-500"></a>
+    </aside>
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-stone-50/75 dark:bg-slate-950/75 border-b border-slate-200/70 dark:border-slate-800/70 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Identity -->
+                <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+                    <span class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-lab-500 text-white dark:text-slate-950 flex items-center justify-center font-bold text-sm tracking-tight shadow-sm group-hover:scale-105 transition-transform">
+                        SH
+                    </span>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-base tracking-tight leading-none text-slate-900 dark:text-white">Shubham</span>
+                        <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">ICT Mumbai &bull; Research</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+                    <a href="#pillars" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Focus</a>
+                    <a href="#projects" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Research</a>
+                    <a href="#training" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Training</a>
+                    <a href="#manuscripts" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Manuscripts</a>
+                    <a href="#skills" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Toolkit</a>
+                    <a href="#leadership" class="px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-white/60 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors">Leadership</a>
+                </nav>
+
+                <!-- Action Buttons (Shader Mode Switcher + Theme Toggle + Contact + Mobile Menu) -->
+                <div class="flex items-center gap-2">
+                    <!-- Paper Design Shader Shade Switcher -->
+                    <button id="shader-mode-btn" type="button" title="Switch Paper Design Full-Page Shader" aria-label="Switch Full-Page Shader Mode" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200/90 dark:border-slate-700/90 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-lab-500 dark:hover:border-lab-500 transition-colors text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-gradient-to-tr from-lab-500 to-indigo-500"></span>
+                        <span id="shader-mode-label" class="hidden sm:inline">Mesh</span>
+                    </button>
+
+                    <button id="theme-toggle" type="button" aria-label="Toggle Light and Dark Theme" class="p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 hover:border-lab-500 dark:hover:border-lab-500 transition-colors">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-lab-500 text-white dark:text-slate-950 text-sm font-semibold hover:bg-lab-700 dark:hover:bg-lab-200 transition-colors shadow-sm">
+                        Contact
+                    </a>
+
+                    <button id="mobile-menu-btn" type="button" aria-label="Open Navigation Menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/90 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl px-4 py-3 space-y-1">
+            <a href="#pillars" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Research Focus</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Research &amp; Projects</a>
+            <a href="#training" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Education &amp; AI Training</a>
+            <a href="#manuscripts" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Manuscripts in Prep</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Technical Toolkit</a>
+            <a href="#leadership" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Leadership &amp; Service</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold text-lab-700 dark:text-lab-200 bg-lab-50 dark:bg-lab-900/40">Contact &amp; Links</a>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN PORTFOLIO CONTENT ==================== -->
+    <main id="top" class="relative z-10">
+
+        <!-- ==================== HERO SECTION WITH INTERACTIVE MOLECULAR CANVAS ==================== -->
+        <section data-sc-section="top" data-shader-palette="hero" class="relative overflow-hidden border-b border-slate-200/60 dark:border-slate-800/60">
+            <div class="absolute inset-0 bg-gradient-to-br from-white/45 via-stone-50/35 to-indigo-50/35 dark:from-slate-950/35 dark:via-slate-950/25 dark:to-indigo-950/30 pointer-events-none"></div>
+            <!-- Responsive, touch-reactive molecular graph background -->
+            <div id="hero-canvas-container" class="absolute inset-0 pointer-events-none opacity-55 dark:opacity-45">
+                <canvas id="molecular-canvas" class="w-full h-full block"></canvas>
+            </div>
+            <svg class="scroll-science-art scroll-art--molecule" data-scroll-illustration aria-hidden="true" viewBox="0 0 260 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M66 70 108 46l42 24v48l-42 24-42-24V70Z"/>
+                    <path d="m75 75 33-19m-33 57V76m68 0v38m-59 21 33 19 34-20"/>
+                    <path d="m150 70 35-20m0 0 25 14m-25-14V23m-77 23V22m0 0-23-13m23 13 23-13"/>
+                    <path d="m150 118 36 21m0 0v30m0-30 27-16"/>
+                    <circle cx="66" cy="70" r="4" fill="currentColor"/>
+                    <circle cx="150" cy="70" r="4" fill="currentColor"/>
+                    <circle cx="108" cy="142" r="4" fill="currentColor"/>
+                    <circle cx="185" cy="50" r="4" fill="currentColor"/>
+                    <circle cx="186" cy="139" r="4" fill="currentColor"/>
+                </g>
+                <g fill="currentColor" font-family="ui-monospace, monospace" font-size="12" font-weight="700">
+                    <text x="54" y="66">N</text>
+                    <text x="207" y="119">O</text>
+                    <text x="103" y="18">NH</text>
+                </g>
+            </svg>
+
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28" data-sc-parallax data-sc-speed="0.14">
+                <div class="max-w-3xl">
+                    <!-- Availability Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-sm mb-6" data-sc-reveal style="--sc-delay: 0ms;">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lab-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-lab-600 dark:bg-lab-500"></span>
+                        </span>
+                        <span class="font-mono text-xs font-medium text-slate-700 dark:text-slate-300">Open to Global Research Internships, RA Roles &amp; Graduate Studies</span>
+                    </div>
+
+                    <!-- Primary Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.08]" data-sc-reveal style="--sc-delay: 80ms;">
+                        Bridging <span class="bg-gradient-to-r from-lab-700 via-cyan-700 to-indigo-700 dark:from-teal-300 dark:via-cyan-300 dark:to-indigo-300 bg-clip-text text-transparent">AI-Driven Drug Design</span> with Benchtop Synthesis &amp; Flow Hardware.
+                    </h1>
+
+                    <!-- Core Bio Narrative -->
+                    <p class="mt-6 text-lg sm:text-xl text-slate-700 dark:text-slate-300 leading-relaxed max-w-2xl" data-sc-reveal style="--sc-delay: 160ms;">
+                        I am <strong class="font-semibold text-slate-900 dark:text-white">Shubham</strong>, an undergraduate in Pharmaceutical Chemistry &amp; Technology at the <strong class="font-semibold text-slate-900 dark:text-white">Institute of Chemical Technology (ICT), Mumbai</strong>. My research integrates deep generative modeling and structure-based drug discovery with multi-step organic synthesis, biocatalysis, and custom microcontroller-driven continuous flow reactors.
+                    </p>
+
+                    <!-- Primary Call-to-Actions -->
+                    <div class="mt-8 flex flex-wrap items-center gap-3" data-sc-reveal style="--sc-delay: 240ms;">
+                        <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 dark:bg-lab-500 text-white dark:text-slate-950 font-semibold text-sm hover:bg-lab-700 dark:hover:bg-lab-200 transition-all shadow-md hover:shadow-lg">
+                            <span>Explore Research Portfolio</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#manuscripts" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-300/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-100 font-semibold text-sm hover:border-lab-600 dark:hover:border-lab-500 transition-colors">
+                            <span>Manuscripts in Prep (3)</span>
+                        </a>
+                        <button type="button" id="hero-copy-email" class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/60 dark:bg-slate-800/70 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 font-medium text-sm hover:bg-white/90 dark:hover:bg-slate-800 transition-colors">
+                            <svg class="w-4 h-4 text-lab-600 dark:text-lab-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Academic & Research Snapshot Metrics -->
+                <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-md border border-white/60 dark:border-slate-700/70 shadow-sm hover:-translate-y-1 transition-transform" data-sc-reveal style="--sc-delay: 80ms;">
+                        <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Home Institute</p>
+                        <p class="mt-1.5 text-lg font-bold text-slate-900 dark:text-white">ICT Mumbai</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">B.Tech Pharm. Chemistry</p>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-md border border-white/60 dark:border-slate-700/70 shadow-sm hover:-translate-y-1 transition-transform" data-sc-reveal style="--sc-delay: 140ms;">
+                        <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Research Experience</p>
+                        <p class="mt-1.5 text-lg font-bold text-slate-900 dark:text-white">IIT Madras &amp; ICT</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Wet-Lab &amp; Computational</p>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-md border border-white/60 dark:border-slate-700/70 shadow-sm hover:-translate-y-1 transition-transform" data-sc-reveal style="--sc-delay: 200ms;">
+                        <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Scholarly Pipeline</p>
+                        <p class="mt-1.5 text-lg font-bold text-slate-900 dark:text-white">3 Manuscripts</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Currently in Preparation</p>
+                    </div>
+                    <div class="p-4 sm:p-5 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-md border border-white/60 dark:border-slate-700/70 shadow-sm hover:-translate-y-1 transition-transform" data-sc-reveal style="--sc-delay: 260ms;">
+                        <p class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Global Programs</p>
+                        <p class="mt-1.5 text-lg font-bold text-slate-900 dark:text-white">iGEM &amp; Aspire</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">iGEM 2025 &bull; Harvard Aspire</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 01 // INTERDISCIPLINARY PILLARS ==================== -->
+        <section id="pillars" data-sc-section="pillars" data-shader-palette="pillars" class="relative py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12" data-sc-reveal>
+                <div>
+                    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-lab-700 dark:text-lab-500">01 // Scientific Identity</p>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">An End-to-End Therapeutic Workflow</h2>
+                </div>
+                <p class="text-slate-700 dark:text-slate-300 max-w-md text-sm sm:text-base">
+                    Modern drug discovery stalls at the handoff between algorithms and laboratory reality. My work connects all three physical and digital layers.
+                </p>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6" data-sc-stage>
+                <!-- Pillar 1 -->
+                <article class="p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm hover:border-lab-500/80 hover:-translate-y-1.5 transition-all" data-sc-reveal style="--sc-delay: 60ms;">
+                    <div class="w-11 h-11 rounded-xl bg-lab-50/90 dark:bg-lab-900/50 text-lab-700 dark:text-lab-200 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Wet-Lab Synthesis &amp; Biocatalysis</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Hands-on multi-step synthesis of biologically active heterocycles including <strong class="text-slate-900 dark:text-white font-medium">indolizines</strong> and <strong class="text-slate-900 dark:text-white font-medium">coumarin derivatives</strong>, alongside biocatalytic green synthesis and lipid nanoemulsion formulation engineering.
+                    </p>
+                </article>
+
+                <!-- Pillar 2 -->
+                <article class="p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm hover:border-lab-500/80 hover:-translate-y-1.5 transition-all" data-sc-reveal style="--sc-delay: 140ms;">
+                    <div class="w-11 h-11 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">AI &amp; Computational Drug Design</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Deploying deep generative architectures (<strong class="text-slate-900 dark:text-white font-medium">GANs, VAEs, GNNs, RNNs</strong>), AI-assisted molecular docking, Schr&ouml;dinger modeling, MD trajectory analysis, ADMET profiling, and solubility prediction for rapid lead optimization.
+                    </p>
+                </article>
+
+                <!-- Pillar 3 -->
+                <article class="p-6 sm:p-7 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm hover:border-lab-500/80 hover:-translate-y-1.5 transition-all" data-sc-reveal style="--sc-delay: 220ms;">
+                    <div class="w-11 h-11 rounded-xl bg-amber-50/90 dark:bg-amber-950/70 text-amber-700 dark:text-amber-300 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Hardware Automation &amp; SynBio</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Building laboratory-scale <strong class="text-slate-900 dark:text-white font-medium">Arduino-controlled continuous flow reactors</strong> to automate chemical synthesis, paired with synthetic biology circuit design through <strong class="text-slate-900 dark:text-white font-medium">iGEM 2025</strong>.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== FLOATING DNA A DESIGN ELEMENT (ABOVE THE DNA STRUCTURE) ==================== -->
+        <div id="dna-floating-zone" class="dna-floating-wrap pointer-events-none py-2 sm:py-4 overflow-hidden">
+            <div class="dna-decor pointer-events-auto max-w-6xl mx-auto px-2 sm:px-6" id="dnaDecor">
+                <canvas id="dnaCanvas" aria-label="Interactive floating 3D rotating DNA double helix"></canvas>
+                <div class="dna-float-hint px-3 py-1 rounded-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-sm font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    Interactive DNA Helix &bull; Hover, Drag or Tap
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 02 // RESEARCH & PROJECTS SECTION (WITH VERTICAL DNA STRUCTURE BELOW DNA A) ==================== -->
+        <section id="projects" data-sc-section="projects" data-shader-palette="projects" class="relative py-16 sm:py-24 bg-white/35 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
+            <!-- Vertical DNA Structure (Sitting Directly Below the Floating DNA A Element) -->
+            <svg class="scroll-science-art scroll-art--dna" data-scroll-illustration aria-hidden="true" viewBox="0 0 130 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M24 12c86 44 86 104 0 168s-86 104 0 168" stroke-width="4"/>
+                    <path d="M106 12c-86 44-86 104 0 168s86 104 0 168" stroke-width="4"/>
+                    <path d="m39 24 52 0m-21 34H60m-34 34h78m-73 34h63m-70 34h69m-47 34h47m-62 34h77m-66 34h54m-31 34h42m-55 34h52" stroke-width="2"/>
+                    <circle cx="39" cy="24" r="3" fill="currentColor"/>
+                    <circle cx="91" cy="24" r="3" fill="currentColor"/>
+                    <circle cx="26" cy="126" r="3" fill="currentColor"/>
+                    <circle cx="104" cy="126" r="3" fill="currentColor"/>
+                    <circle cx="41" cy="204" r="3" fill="currentColor"/>
+                    <circle cx="89" cy="204" r="3" fill="currentColor"/>
+                </g>
+            </svg>
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10" data-sc-reveal>
+                    <div>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-lab-700 dark:text-lab-500">02 // Research &amp; Engineering</p>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Selected Projects &amp; Lab Work</h2>
+                    </div>
+
+                    <!-- Interactive Project Search & Category Filters -->
+                    <div class="w-full lg:w-auto flex flex-col gap-3">
+                        <label class="relative block">
+                            <span class="sr-only">Search research projects</span>
+                            <input id="project-search" type="search" autocomplete="off" placeholder="Search projects, tools, or methods..." class="w-full lg:w-80 px-4 py-3 rounded-xl border border-slate-200/90 dark:border-slate-700/90 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-lab-500">
+                        </label>
+                        <div role="group" aria-label="Filter research projects by category" class="flex flex-wrap gap-2">
+                            <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white dark:bg-lab-500 dark:text-slate-950 shadow-sm">
+                                All Work
+                            </button>
+                            <button type="button" data-filter="ai" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/75 text-slate-700 hover:bg-white dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700">
+                                AI &amp; In Silico
+                            </button>
+                            <button type="button" data-filter="wetlab" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/75 text-slate-700 hover:bg-white dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700">
+                                Wet-Lab &amp; Formulations
+                            </button>
+                            <button type="button" data-filter="hardware" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/75 text-slate-700 hover:bg-white dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700">
+                                Hardware &amp; SynBio
+                            </button>
+                        </div>
+                        <p id="project-results" class="text-xs text-slate-600 dark:text-slate-400" role="status" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <!-- Project Cards Grid (Rendered Dynamically via JS for Clean Modal Binding) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-sc-stage></div>
+            </div>
+        </section>
+
+        <!-- ==================== 03 // EDUCATION & SPECIALIZED TRAINING ==================== -->
+        <section id="training" data-sc-section="training" data-shader-palette="training" class="relative py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <svg class="scroll-science-art scroll-art--protein" data-scroll-illustration aria-hidden="true" viewBox="0 0 220 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M41 242c-26-23 31-45 3-68-24-20-10-47 20-48 38-1 48 36 21 48-26 12-29-19-4-26 31-9 33 40 62 30 30-10 34-44 9-56-26-13-56 2-57 28-1 31 37 40 51 18 13-21-9-40-29-28-21 13-4 39 15 31 19-9 38 18 20 34-19 18-56-1-51-26 5-24 34-31 49-13 18 21 46 12 51-12" stroke-width="11" opacity=".28"/>
+                    <path d="M41 242c-26-23 31-45 3-68-24-20-10-47 20-48 38-1 48 36 21 48-26 12-29-19-4-26 31-9 33 40 62 30 30-10 34-44 9-56-26-13-56 2-57 28-1 31 37 40 51 18 13-21-9-40-29-28-21 13-4 39 15 31 19-9 38 18 20 34-19 18-56-1-51-26 5-24 34-31 49-13 18 21 46 12 51-12" stroke-width="3"/>
+                    <path d="m47 174 38-1m6 22 29-20m25-3 28 7m-77-68 20-24m33 2 25 31m-30 51 24 13m-83 22-27 21" stroke-width="1.5" opacity=".72"/>
+                    <circle cx="64" cy="126" r="5" fill="currentColor"/>
+                    <circle cx="152" cy="90" r="5" fill="currentColor"/>
+                    <circle cx="169" cy="208" r="5" fill="currentColor"/>
+                </g>
+            </svg>
+            <div class="relative z-10 mb-12" data-sc-reveal>
+                <p class="font-mono text-xs font-semibold uppercase tracking-widest text-lab-700 dark:text-lab-500">03 // Academic Foundation</p>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Education, Certifications &amp; Honors</h2>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6" data-sc-stage>
+                <!-- Left Column: Degree & Core Programs -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- ICT Mumbai Degree Card -->
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm" data-sc-reveal style="--sc-delay: 60ms;">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-lab-50/90 dark:bg-lab-900/50 text-lab-700 dark:text-lab-200 font-mono text-xs font-medium">Undergraduate Degree</span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Mumbai, India</span>
+                        </div>
+                        <h3 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">Institute of Chemical Technology (ICT)</h3>
+                        <p class="mt-1 text-sm font-medium text-lab-700 dark:text-lab-500">B.Tech in Pharmaceutical Chemistry &amp; Technology</p>
+                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Rigorous engineering and chemical sciences curriculum combining organic synthesis, medicinal chemistry, chemical thermodynamics, fluid dynamics, and pharmaceutical formulation science.
+                        </p>
+                    </div>
+
+                    <!-- CCPCT & Harvard Aspire Cards -->
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm space-y-5" data-sc-reveal style="--sc-delay: 140ms;">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-slate-900 dark:text-white">15-Week CCPCT Program</h4>
+                                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Completed</span>
+                            </div>
+                            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                                Intensive 15-week applied chemical &amp; pharmaceutical technology certification strengthening practical industrial process execution and laboratory proficiency.
+                            </p>
+                        </div>
+                        <div class="border-t border-slate-200/80 dark:border-slate-800 pt-5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-slate-900 dark:text-white">Harvard Aspire Leaders Program</h4>
+                                <span class="font-mono text-xs text-indigo-600 dark:text-indigo-400">Global Fellow</span>
+                            </div>
+                            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+                                Selected for the international leadership cohort founded by Harvard faculty, focused on cross-cultural communication, global problem-solving, and strategic impact.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Featured NPTEL AI Drug Discovery Deep-Dive -->
+                <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm flex flex-col justify-between" data-sc-reveal style="--sc-delay: 180ms;">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-50/90 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-semibold">12-Week Intensive Certification</span>
+                            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">IIT (BHU) Varanasi &bull; NPTEL</span>
+                        </div>
+                        <h3 class="mt-4 text-2xl font-bold text-slate-900 dark:text-white">
+                            Artificial Intelligence in Drug Discovery &amp; Development
+                        </h3>
+                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                            Instructed by Prof. Rajnish Kumar, IIT (BHU) Varanasi
+                        </p>
+                        <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Completed an advanced, hands-on 12-week computational pipeline covering end-to-end Python ML workflows for therapeutic design&mdash;from biological target validation and structure prediction to deep generative <em>de novo</em> molecule synthesis and ultra-large virtual screening.
+                        </p>
+
+                        <!-- Curriculum Highlights Grid -->
+                        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-xl bg-white/65 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                                <p class="font-mono text-[11px] font-semibold text-lab-700 dark:text-lab-500">WEEKS 3&ndash;4 // TARGETS &amp; ML</p>
+                                <p class="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">Feature Engineering, Neural Networks, Omics Integration &amp; AI Protein Structure Prediction</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/65 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                                <p class="font-mono text-[11px] font-semibold text-lab-700 dark:text-lab-500">WEEKS 5&ndash;6 // DOCKING &amp; MD</p>
+                                <p class="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">AI-Assisted Molecular Docking, QSAR Modeling &amp; MD Trajectory Analysis</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/65 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                                <p class="font-mono text-[11px] font-semibold text-lab-700 dark:text-lab-500">WEEKS 7&ndash;8 // ADMET &amp; CLINICAL</p>
+                                <p class="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">AI-Enabled ADMET Profiling &amp; Clinical Trial Outcome Prediction</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/65 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                                <p class="font-mono text-[11px] font-semibold text-lab-700 dark:text-lab-500">WEEK 9 // GENERATIVE AI</p>
+                                <p class="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">Deep Generative Models (GAN, GNN, RNN, VAE) for De Novo Drug Design</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/65 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                                <p class="font-mono text-[11px] font-semibold text-lab-700 dark:text-lab-500">WEEKS 10&ndash;11 // SYSTEMS &amp; XAI</p>
+                                <p class="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">Network Pharmacology, Multi-Target Discovery, Drug Repurposing &amp; Explainable AI</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-white/65 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                                <p class="font-mono text-[11px] font-semibold text-lab-700 dark:text-lab-500">WEEK 12 // CAPSTONE WORKFLOW</p>
+                                <p class="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">ML Solubility &amp; Bioactivity Prediction + Pharmacophore Ultra-Large Screening</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 04 // MANUSCRIPTS & RESEARCH OUTPUT ==================== -->
+        <section id="manuscripts" data-sc-section="manuscripts" data-shader-palette="manuscripts" class="relative py-16 sm:py-24 bg-white/35 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12" data-sc-reveal>
+                    <div>
+                        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-lab-700 dark:text-lab-500">04 // Scholarly Pipeline</p>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Manuscripts in Preparation</h2>
+                    </div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/75 dark:bg-slate-800/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 font-mono text-xs text-slate-700 dark:text-slate-300 w-fit">
+                        3 Active Undergraduate Manuscripts
+                    </span>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Manuscript 1 -->
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-lab-500/70 transition-all" data-sc-reveal style="--sc-delay: 40ms;">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-amber-100/90 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-mono text-[11px] font-semibold">IN PREPARATION</span>
+                                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Track: Organic Synthesis &amp; Medicinal Chemistry</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                Synthetic Pathways &amp; Computational Evaluation of Indolizine &amp; Coumarin Scaffolds
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">
+                                Integrating benchtop heterocyclic synthesis and biocatalytic optimization with AI-assisted docking and structure-activity profiling.
+                            </p>
+                        </div>
+                        <div class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400 sm:text-right">
+                            <span class="block font-semibold text-slate-800 dark:text-slate-200">ICT Mumbai</span>
+                            <span>Preprint Pending</span>
+                        </div>
+                    </div>
+
+                    <!-- Manuscript 2 -->
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-lab-500/70 transition-all" data-sc-reveal style="--sc-delay: 110ms;">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-amber-100/90 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-mono text-[11px] font-semibold">IN PREPARATION</span>
+                                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Track: Computational Modeling &amp; Formulations</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                Predictive Machine Learning &amp; In Silico Profiling for Lipid Nanoemulsion Systems
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">
+                                Bridging ADMET/solubility prediction and thermodynamic stability modeling to resolve downstream pharmaceutical formulation bottlenecks.
+                            </p>
+                        </div>
+                        <div class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400 sm:text-right">
+                            <span class="block font-semibold text-slate-800 dark:text-slate-200">Computational Lab</span>
+                            <span>Preprint Pending</span>
+                        </div>
+                    </div>
+
+                    <!-- Manuscript 3 -->
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-lab-500/70 transition-all" data-sc-reveal style="--sc-delay: 180ms;">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-amber-100/90 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-mono text-[11px] font-semibold">IN PREPARATION</span>
+                                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">Track: Process Automation &amp; Flow Chemistry</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                                Microcontroller-Automated Continuous Flow Reactor Systems for Scalable Synthesis
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">
+                                Hardware design, fluid-dynamic parameter control, and integration pathways for automated benchtop chemical synthesis.
+                            </p>
+                        </div>
+                        <div class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400 sm:text-right">
+                            <span class="block font-semibold text-slate-800 dark:text-slate-200">Hardware &amp; Synthesis</span>
+                            <span>Preprint Pending</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 05 // TECHNICAL TOOLKIT ==================== -->
+        <section id="skills" data-sc-section="skills" data-shader-palette="skills" class="relative py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative z-10 mb-12" data-sc-reveal>
+                <p class="font-mono text-xs font-semibold uppercase tracking-widest text-lab-700 dark:text-lab-500">05 // Technical Competencies</p>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Cross-Disciplinary Toolkit</h2>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-6" data-sc-stage>
+                <!-- Computational & AI -->
+                <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm" data-sc-reveal style="--sc-delay: 50ms;">
+                    <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-4">Computational &amp; Generative AI</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Python ML Pipelines</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Schr&ouml;dinger Suite</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">GAN / VAE / GNN / RNN</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">De Novo Drug Design</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">AI-Assisted Docking</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">MD Trajectory Analysis</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">QSAR &amp; ADMET Modeling</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Pharmacophore Screening</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Network Pharmacology</span>
+                    </div>
+                </div>
+
+                <!-- Wet-Lab & Formulations -->
+                <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm" data-sc-reveal style="--sc-delay: 120ms;">
+                    <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-lab-700 dark:text-lab-500 mb-4">Wet-Lab &amp; Pharmaceutical Chemistry</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Multi-Step Organic Synthesis</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Heterocycle Synthesis</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Indolizines &amp; Coumarins</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Biocatalysis &amp; Green Chem</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Lipid Nanoemulsions</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Solubility &amp; Stability Assays</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Process Scale-Up (CCPCT)</span>
+                    </div>
+                </div>
+
+                <!-- Hardware & Synthetic Biology -->
+                <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80 shadow-sm" data-sc-reveal style="--sc-delay: 190ms;">
+                    <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-4">Hardware &amp; Bioengineering</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Continuous Flow Reactors</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Arduino Microcontrollers</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Fluid Dynamics &amp; Control</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Synthetic Biology (iGEM)</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Genetic Circuit Design</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 text-xs font-medium text-slate-800 dark:text-slate-200">Lab Instrumentation</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 06 // LEADERSHIP & INSTITUTIONAL OPERATIONS ==================== -->
+        <section id="leadership" data-sc-section="leadership" data-shader-palette="leadership" class="relative py-16 sm:py-24 bg-white/35 dark:bg-slate-900/30 backdrop-blur-[2px] border-y border-slate-200/60 dark:border-slate-800/60">
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-12" data-sc-reveal>
+                    <p class="font-mono text-xs font-semibold uppercase tracking-widest text-lab-700 dark:text-lab-500">06 // Leadership &amp; Community</p>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">Operational Leadership &amp; Industry Engagement</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6" data-sc-stage>
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80" data-sc-reveal style="--sc-delay: 50ms;">
+                        <span class="font-mono text-xs font-semibold text-lab-700 dark:text-lab-500">ICT MUMBAI</span>
+                        <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">Central Placement Cell</h3>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Apper Representative &amp; Jobber Coordinator</p>
+                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Directed central placement logistics, coordinated multi-company interview schedules, represented graduate-study candidates ("appers"), and negotiated directly with corporate recruiters and trade-show exhibitors.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80" data-sc-reveal style="--sc-delay: 120ms;">
+                        <span class="font-mono text-xs font-semibold text-lab-700 dark:text-lab-500">INTERNATIONAL COMPETITION</span>
+                        <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">iGEM 2025 Team</h3>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Synthetic Biology &amp; Hardware Contributor</p>
+                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Collaborated across disciplines to engineer synthetic biology circuits, integrating computational modeling and hardware prototyping for global peer review.
+                        </p>
+                    </div>
+
+                    <div class="p-6 rounded-2xl bg-white/70 dark:bg-slate-900/65 backdrop-blur-md border border-white/70 dark:border-slate-800/80" data-sc-reveal style="--sc-delay: 190ms;">
+                        <span class="font-mono text-xs font-semibold text-lab-700 dark:text-lab-500">GLOBAL COHORT</span>
+                        <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-white">Harvard Aspire Leaders</h3>
+                        <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Selected Participant</p>
+                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Engaged with a global peer network in leadership workshops, honing scientific communication, cross-cultural teamwork, and translational research strategy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 07 // CONTACT & COLLABORATION SECTION ==================== -->
+        <section id="contact" data-sc-section="contact" data-shader-palette="contact" class="relative py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-slate-900/85 dark:bg-slate-900/80 backdrop-blur-xl border border-slate-700/80 p-8 sm:p-12 text-white relative overflow-hidden shadow-xl" data-sc-reveal>
+                <!-- Subtle Decorative Gradient Glow -->
+                <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-lab-500/25 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+
+                <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7">
+                        <p class="font-mono text-xs uppercase tracking-widest text-lab-500">07 // Collaborate</p>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-bold tracking-tight">Let&rsquo;s Talk Research.</h2>
+                        <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                            I am actively seeking <strong class="text-white">Research Assistant (RA)</strong> positions, international research internships, and <strong class="text-white">Master&rsquo;s / PhD</strong> opportunities in AI-driven drug discovery, biocatalysis, computational bioengineering, and automated continuous flow chemistry.
+                        </p>
+                        <p class="mt-3 font-mono text-xs text-slate-400">
+                            Based in Mumbai, Maharashtra, India &bull; Available for Global Relocation
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-5 flex flex-col gap-3">
+                        <!-- Copy Email Action Card -->
+                        <div class="p-4 rounded-2xl bg-slate-800/75 border border-slate-700 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="font-mono text-[11px] uppercase text-slate-400">Direct Email</p>
+                                <p id="contact-email-text" class="text-sm font-semibold text-white truncate">shubham.research@ictmumbai.edu.in</p>
+                            </div>
+                            <button type="button" id="footer-copy-email" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-lab-500 text-slate-950 font-semibold text-xs hover:bg-lab-200 transition-colors">
+                                Copy
+                            </button>
+                        </div>
+
+                        <!-- Academic Profile Links -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 p-3 rounded-xl bg-slate-800/75 border border-slate-700 text-xs font-semibold text-slate-200 hover:border-lab-500 hover:text-white transition-colors">
+                                LinkedIn
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 p-3 rounded-xl bg-slate-800/75 border border-slate-700 text-xs font-semibold text-slate-200 hover:border-lab-500 hover:text-white transition-colors">
+                                GitHub
+                            </a>
+                            <a href="https://orcid.org" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 p-3 rounded-xl bg-slate-800/75 border border-slate-700 text-xs font-semibold text-slate-200 hover:border-lab-500 hover:text-white transition-colors">
+                                ORCID
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== TRANSLUCENT SHADER-LIT FOOTER (SHADES FLOW TO VERY END) ==================== -->
+    <footer class="relative z-10 border-t border-slate-200/70 dark:border-slate-800/70 bg-white/30 dark:bg-slate-950/35 backdrop-blur-md py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-700 dark:text-slate-300">
+            <p>&copy; <span id="current-year">2026</span> Shubham &bull; Pharmaceutical Chemistry &amp; Computational Bioengineering</p>
+            <p class="font-mono">ICT Mumbai &bull; Wet-Lab &times; Generative AI &times; Flow Hardware</p>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8">
+            <button id="modal-close-btn" type="button" aria-label="Close Project Details" class="absolute top-5 right-5 p-2.5 rounded-xl bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <span id="modal-tag" class="inline-block px-3 py-1 rounded-lg bg-lab-50 dark:bg-lab-900/40 text-lab-700 dark:text-lab-200 font-mono text-xs font-semibold"></span>
+            <h3 id="modal-title" class="mt-3 text-2xl font-bold text-slate-900 dark:text-white pr-10"></h3>
+            <p id="modal-context" class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400"></p>
+
+            <p id="modal-description" class="mt-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+            <div class="mt-6">
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Key Technical Contributions</h4>
+                <ul id="modal-bullets" class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300"></ul>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
+                <h4 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Tools &amp; Methods</h4>
+                <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE COMPOUND INSPECTOR MODAL ==================== -->
+    <div id="compound-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="cmodal-title">
+        <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8">
+            <button id="cmodal-close-btn" type="button" aria-label="Close Compound Inspector" class="absolute top-5 right-5 p-2.5 rounded-xl bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2 pr-10">
+                <span id="cmodal-class" class="px-3 py-1 rounded-lg font-mono text-xs font-semibold"></span>
+                <span id="cmodal-formula" class="px-3 py-1 rounded-lg bg-stone-100 dark:bg-slate-800 font-mono text-xs font-semibold text-slate-700 dark:text-slate-200"></span>
+                <span id="cmodal-mw" class="font-mono text-xs text-slate-500 dark:text-slate-400"></span>
+            </div>
+
+            <h3 id="cmodal-title" class="mt-3 text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white"></h3>
+            <p id="cmodal-iupac" class="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400"></p>
+
+            <!-- Magnified Touch/Hover Interactive Molecular Viewport -->
+            <div id="cmodal-stage" class="mt-5 relative rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-stone-50/90 to-white dark:from-slate-950/90 dark:to-slate-900 p-4 flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none" style="min-height: 220px;">
+                <div id="cmodal-svg-host" class="w-full max-w-md transition-transform duration-150"></div>
+                <span class="absolute bottom-2.5 right-3 font-mono text-[10px] uppercase tracking-wider text-slate-400 dark:text-slate-500 pointer-events-none">Drag or Touch to Tilt</span>
+            </div>
+
+            <p id="cmodal-desc" class="mt-5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                    <p class="font-mono text-[11px] font-semibold uppercase text-lab-700 dark:text-lab-500">Key Pharmacophore</p>
+                    <p id="cmodal-pharmacophore" class="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200"></p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60">
+                    <p class="font-mono text-[11px] font-semibold uppercase text-lab-700 dark:text-lab-500">Primary Target / Relevance</p>
+                    <p id="cmodal-target" class="mt-1 text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NON-BLOCKING TOAST NOTIFICATION ==================== -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 text-xs sm:text-sm font-semibold shadow-xl flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-lab-500 dark:text-lab-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message">Email copied to clipboard</span>
+    </div>
+
+    <!-- ==================== MAIN PORTFOLIO, COMPOUNDS, DNA A & SCROLL-CRAFT SCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ================================================================
+               1. SIX FLOATING BIOACTIVE COMPOUND DESIGN ELEMENTS
+               Anchored across page sections, floating with scroll parallax
+               and responding to hover, touch, 3D tilt, and click-to-inspect.
+               ================================================================ */
+            const COMPOUNDS = [
+                {
+                    id: 'dopamine',
+                    sectionId: 'pillars',
+                    positionClass: 'fm-pos-tr',
+                    parallaxSpeed: 0.24,
+                    driftAmp: 12,
+                    rotRange: 10,
+                    name: 'Dopamine',
+                    formula: 'C₈H₁₁NO₂',
+                    mw: '153.18 g/mol',
+                    classLabel: 'Catecholamine Neurotransmitter',
+                    badgeClass: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300',
+                    accent: '#0891b2',
+                    glow: 'rgba(6, 182, 212, 0.34)',
+                    iupac: '4-(2-aminoethyl)benzene-1,2-diol',
+                    pharmacophore: '3,4-Dihydroxyphenyl (catechol) + ethylamine primary amine',
+                    target: 'D1–D5 GPCR receptors • Reward, motor & CNS signaling',
+                    description: 'A foundational catecholamine neurotransmitter featuring a planar aromatic catechol ring coupled to a flexible ethylamine chain that forms key hydrogen-bond and salt-bridge interactions inside dopaminergic GPCR binding pockets.',
+                    svg:
+                        '<svg viewBox="0 0 260 150" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                            '<circle class="mol-halo" cx="50" cy="46" r="14" fill="#06b6d4"/>' +
+                            '<circle class="mol-halo" cx="50" cy="106" r="14" fill="#06b6d4"/>' +
+                            '<circle class="mol-halo" cx="226" cy="54" r="15" fill="#38bdf8"/>' +
+                            '<g class="mol-bond" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<polygon points="104,46 134,62 134,94 104,110 74,94 74,62"/>' +
+                                '<line x1="104" y1="54" x2="127" y2="66"/>' +
+                                '<line x1="127" y1="90" x2="104" y2="102"/>' +
+                                '<line x1="81" y1="90" x2="81" y2="66"/>' +
+                                '<line x1="74" y1="62" x2="54" y2="50"/>' +
+                                '<line x1="74" y1="94" x2="54" y2="106"/>' +
+                                '<polyline points="134,78 164,62 194,78 218,62"/>' +
+                            '</g>' +
+                            '<g class="mol-bond-flow" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round">' +
+                                '<polygon points="104,46 134,62 134,94 104,110 74,94 74,62"/>' +
+                                '<polyline points="134,78 164,62 194,78 218,62"/>' +
+                            '</g>' +
+                            '<g class="mol-atom-node" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">' +
+                                '<circle cx="48" cy="46" r="5" fill="#0891b2"/>' +
+                                '<text x="16" y="50" fill="#0891b2">HO</text>' +
+                                '<circle cx="48" cy="108" r="5" fill="#0891b2"/>' +
+                                '<text x="16" y="113" fill="#0891b2">HO</text>' +
+                                '<circle cx="222" cy="58" r="5.5" fill="#2563eb"/>' +
+                                '<text x="230" y="62" fill="#2563eb">NH₂</text>' +
+                            '</g>' +
+                        '</svg>'
+                },
+                {
+                    id: 'serotonin',
+                    sectionId: 'pillars',
+                    positionClass: 'fm-pos-bl',
+                    parallaxSpeed: -0.22,
+                    driftAmp: 14,
+                    rotRange: -9,
+                    name: 'Serotonin',
+                    formula: 'C₁₀H₁₂N₂O',
+                    mw: '176.21 g/mol',
+                    classLabel: 'Indolamine Neurotransmitter',
+                    badgeClass: 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300',
+                    accent: '#7c3aed',
+                    glow: 'rgba(139, 92, 246, 0.34)',
+                    iupac: '3-(2-aminoethyl)-1H-indol-5-ol',
+                    pharmacophore: '5-Hydroxyindole bicyclic core + ethylamine chain',
+                    target: '5-HT1–5-HT7 receptors • Mood, neuroplasticity & GI tone',
+                    description: 'Built on a privileged 5-hydroxyindole heteroaromatic scaffold structurally related to bioactive indolizines, serotonin balances aromatic pi-stacking and dual hydrogen-bond donation inside serotonergic GPCR pockets.',
+                    svg:
+                        '<svg viewBox="0 0 265 155" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                            '<circle class="mol-halo" cx="44" cy="48" r="14" fill="#a855f7"/>' +
+                            '<circle class="mol-halo" cx="136" cy="118" r="13" fill="#8b5cf6"/>' +
+                            '<circle class="mol-halo" cx="232" cy="46" r="15" fill="#6366f1"/>' +
+                            '<g class="mol-bond" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<polygon points="94,48 122,64 122,96 94,112 66,96 66,64"/>' +
+                                '<polyline points="122,64 154,54 174,80 154,106 122,96"/>' +
+                                '<line x1="94" y1="56" x2="115" y2="68"/>' +
+                                '<line x1="73" y1="92" x2="73" y2="68"/>' +
+                                '<line x1="94" y1="104" x2="115" y2="92"/>' +
+                                '<line x1="152" y1="62" x2="166" y2="80"/>' +
+                                '<line x1="66" y1="64" x2="48" y2="52"/>' +
+                                '<polyline points="154,54 180,38 206,54 228,44"/>' +
+                            '</g>' +
+                            '<g class="mol-bond-flow" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round">' +
+                                '<polygon points="94,48 122,64 122,96 94,112 66,96 66,64"/>' +
+                                '<polyline points="122,64 154,54 174,80 154,106 122,96"/>' +
+                                '<polyline points="154,54 180,38 206,54 228,44"/>' +
+                            '</g>' +
+                            '<g class="mol-atom-node" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">' +
+                                '<circle cx="44" cy="48" r="5" fill="#7c3aed"/>' +
+                                '<text x="12" y="52" fill="#7c3aed">HO</text>' +
+                                '<circle cx="154" cy="106" r="5" fill="#6366f1"/>' +
+                                '<text x="148" y="124" fill="#6366f1">NH</text>' +
+                                '<circle cx="230" cy="44" r="5.5" fill="#4f46e5"/>' +
+                                '<text x="236" y="48" fill="#4f46e5">NH₂</text>' +
+                            '</g>' +
+                        '</svg>'
+                },
+                {
+                    id: 'adrenaline',
+                    sectionId: 'projects',
+                    positionClass: 'fm-pos-ml',
+                    parallaxSpeed: 0.28,
+                    driftAmp: 11,
+                    rotRange: 11,
+                    name: 'Adrenaline',
+                    formula: 'C₉H₁₃NO₃',
+                    mw: '183.20 g/mol',
+                    classLabel: 'Sympathomimetic Hormone',
+                    badgeClass: 'bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300',
+                    accent: '#e11d48',
+                    glow: 'rgba(244, 63, 94, 0.34)',
+                    iupac: '4-[(1R)-1-hydroxy-2-(methylamino)ethyl]benzene-1,2-diol',
+                    pharmacophore: 'Catechol + chiral (R)-β-hydroxyl + N-methylamine',
+                    target: 'α & β-Adrenergic GPCRs • Acute cardiovascular response',
+                    description: 'Also known as epinephrine, its stereoselective (R)-benzylic hydroxyl group and secondary N-methylamine critically tune β2-adrenergic receptor affinity and acute fight-or-flight physiological kinetics.',
+                    svg:
+                        '<svg viewBox="0 0 265 155" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                            '<circle class="mol-halo" cx="44" cy="48" r="13" fill="#f43f5e"/>' +
+                            '<circle class="mol-halo" cx="44" cy="108" r="13" fill="#f43f5e"/>' +
+                            '<circle class="mol-halo" cx="156" cy="34" r="13" fill="#fb7185"/>' +
+                            '<circle class="mol-halo" cx="212" cy="64" r="14" fill="#ec4899"/>' +
+                            '<g class="mol-bond" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<polygon points="96,48 124,64 124,96 96,112 68,96 68,64"/>' +
+                                '<line x1="96" y1="56" x2="117" y2="68"/>' +
+                                '<line x1="117" y1="92" x2="96" y2="104"/>' +
+                                '<line x1="75" y1="92" x2="75" y2="68"/>' +
+                                '<line x1="68" y1="64" x2="48" y2="52"/>' +
+                                '<line x1="68" y1="96" x2="48" y2="108"/>' +
+                                '<polyline points="124,78 156,64 186,82 212,64 240,80"/>' +
+                                '<line x1="156" y1="64" x2="156" y2="38"/>' +
+                            '</g>' +
+                            '<g class="mol-bond-flow" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round">' +
+                                '<polygon points="96,48 124,64 124,96 96,112 68,96 68,64"/>' +
+                                '<polyline points="124,78 156,64 186,82 212,64 240,80"/>' +
+                            '</g>' +
+                            '<g class="mol-atom-node" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">' +
+                                '<circle cx="44" cy="48" r="5" fill="#e11d48"/>' +
+                                '<text x="14" y="52" fill="#e11d48">HO</text>' +
+                                '<circle cx="44" cy="110" r="5" fill="#e11d48"/>' +
+                                '<text x="14" y="114" fill="#e11d48">HO</text>' +
+                                '<circle cx="156" cy="34" r="5" fill="#f43f5e"/>' +
+                                '<text x="147" y="23" fill="#f43f5e">OH</text>' +
+                                '<circle cx="212" cy="64" r="5" fill="#db2777"/>' +
+                                '<text x="204" y="52" fill="#db2777">HN</text>' +
+                                '<text x="238" y="94" fill="#e11d48" font-size="10">CH₃</text>' +
+                            '</g>' +
+                        '</svg>'
+                },
+                {
+                    id: 'testosterone',
+                    sectionId: 'training',
+                    positionClass: 'fm-pos-tl',
+                    parallaxSpeed: -0.24,
+                    driftAmp: 13,
+                    rotRange: -8,
+                    name: 'Testosterone',
+                    formula: 'C₁₉H₂₈O₂',
+                    mw: '288.42 g/mol',
+                    classLabel: 'Androgen Steroid Core',
+                    badgeClass: 'bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300',
+                    accent: '#d97706',
+                    glow: 'rgba(245, 158, 11, 0.34)',
+                    iupac: '(8R,9S,10R,13S,14S,17S)-17-hydroxy-10,13-dimethyl-1,2,6,7,8,9,11,12,14,15,16,17-dodecahydrocyclopenta[a]phenanthren-3-one',
+                    pharmacophore: '4-Ring steroidal A–D fused core + C3 enone + C17β-OH',
+                    target: 'Nuclear Androgen Receptor (AR) • Lipophilic QSAR benchmark',
+                    description: 'A rigid tetracyclic cyclopentanoperhydrophenanthrene scaffold showcasing classic medicinal chemistry structure-lipophilicity relationships, ideal for benchmarking 3D QSAR, ADMET, and lipid nanoemulsion loading.',
+                    svg:
+                        '<svg viewBox="0 0 265 155" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                            '<circle class="mol-halo" cx="30" cy="118" r="14" fill="#f59e0b"/>' +
+                            '<circle class="mol-halo" cx="236" cy="36" r="14" fill="#ea580c"/>' +
+                            '<g class="mol-bond" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<polygon points="74,78 100,92 100,122 74,136 48,122 48,92"/>' +
+                                '<line x1="74" y1="128" x2="94" y2="117"/>' +
+                                '<polygon points="100,92 126,78 152,92 152,122 126,136 100,122"/>' +
+                                '<polygon points="126,78 152,64 178,78 178,108 152,122 126,108"/>' +
+                                '<polyline points="178,78 206,66 222,90 202,114 178,108"/>' +
+                                '<line x1="46" y1="120" x2="30" y2="128"/>' +
+                                '<line x1="50" y1="126" x2="34" y2="134"/>' +
+                                '<line x1="100" y1="92" x2="100" y2="66"/>' +
+                                '<line x1="178" y1="78" x2="178" y2="52"/>' +
+                                '<line x1="206" y1="66" x2="228" y2="44"/>' +
+                            '</g>' +
+                            '<g class="mol-bond-flow" stroke="#fbbf24" stroke-width="2" stroke-linecap="round">' +
+                                '<polyline points="48,92 74,78 100,92 126,78 152,64 178,78 206,66 228,44"/>' +
+                            '</g>' +
+                            '<g class="mol-atom-node" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700">' +
+                                '<circle cx="28" cy="132" r="5" fill="#d97706"/>' +
+                                '<text x="12" y="138" fill="#d97706">O</text>' +
+                                '<circle cx="232" cy="40" r="5" fill="#ea580c"/>' +
+                                '<text x="238" y="42" fill="#ea580c">OH</text>' +
+                                '<circle cx="100" cy="64" r="3.5" fill="#f59e0b"/>' +
+                                '<circle cx="178" cy="50" r="3.5" fill="#f59e0b"/>' +
+                            '</g>' +
+                        '</svg>'
+                },
+                {
+                    id: 'coumarin',
+                    sectionId: 'manuscripts',
+                    positionClass: 'fm-pos-mr',
+                    parallaxSpeed: 0.26,
+                    driftAmp: 12,
+                    rotRange: 12,
+                    name: 'Coumarin',
+                    formula: 'C₉H₆O₂',
+                    mw: '146.14 g/mol',
+                    classLabel: 'Benzopyrone Research Scaffold',
+                    badgeClass: 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300',
+                    accent: '#0d9488',
+                    glow: 'rgba(20, 184, 166, 0.38)',
+                    iupac: '2H-chromen-2-one (1,2-benzopyrone)',
+                    pharmacophore: 'Fused benzene + α-pyrone lactone carbonyl core',
+                    target: 'ICT Mumbai Wet-Lab Focus • Anticoagulant & fluorescent scaffolds',
+                    description: 'Directly tied to Shubham’s ICT Mumbai heterocyclic synthesis and manuscript pipeline—coumarin is a versatile benzopyrone privileged scaffold valued in medicinal chemistry, biocatalysis, and photophysical probes.',
+                    svg:
+                        '<svg viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                            '<circle class="mol-halo" cx="164" cy="116" r="14" fill="#14b8a6"/>' +
+                            '<circle class="mol-halo" cx="224" cy="96" r="16" fill="#2dd4bf"/>' +
+                            '<g class="mol-bond" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<polygon points="94,42 128,60 128,98 94,116 60,98 60,60"/>' +
+                                '<polygon points="128,60 162,42 196,60 196,98 162,116 128,98"/>' +
+                                '<line x1="94" y1="50" x2="120" y2="64"/>' +
+                                '<line x1="68" y1="94" x2="68" y2="64"/>' +
+                                '<line x1="94" y1="108" x2="120" y2="94"/>' +
+                                '<line x1="162" y1="50" x2="188" y2="64"/>' +
+                                '<line x1="196" y1="94" x2="220" y2="106"/>' +
+                                '<line x1="193" y1="101" x2="217" y2="113"/>' +
+                            '</g>' +
+                            '<g class="mol-bond-flow" stroke="#2dd4bf" stroke-width="2.3" stroke-linecap="round">' +
+                                '<polygon points="94,42 128,60 128,98 94,116 60,98 60,60"/>' +
+                                '<polygon points="128,60 162,42 196,60 196,98 162,116 128,98"/>' +
+                            '</g>' +
+                            '<g class="mol-atom-node" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">' +
+                                '<circle cx="162" cy="116" r="6" fill="#0d9488"/>' +
+                                '<text x="157" y="138" fill="#0d9488">O</text>' +
+                                '<circle cx="222" cy="112" r="6" fill="#0f766e"/>' +
+                                '<text x="232" y="118" fill="#0f766e">O</text>' +
+                            '</g>' +
+                        '</svg>'
+                },
+                {
+                    id: 'propofol',
+                    sectionId: 'skills',
+                    positionClass: 'fm-pos-br',
+                    parallaxSpeed: -0.25,
+                    driftAmp: 13,
+                    rotRange: -10,
+                    name: 'Propofol',
+                    formula: 'C₁₂H₁₈O',
+                    mw: '178.27 g/mol',
+                    classLabel: 'Lipid-Formulated Anesthetic',
+                    badgeClass: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300',
+                    accent: '#059669',
+                    glow: 'rgba(16, 185, 129, 0.36)',
+                    iupac: '2,6-diisopropylphenol',
+                    pharmacophore: 'Sterically hindered 2,6-diisopropyl phenol ring',
+                    target: 'GABA-A Receptor Modulator • Classic Lipid Nanoemulsion API',
+                    description: 'A symmetric lipophilic phenol anesthetic whose poor aqueous solubility makes it the canonical industrial benchmark for lipid nanoemulsion drug delivery systems—directly paralleling Shubham’s formulation research.',
+                    svg:
+                        '<svg viewBox="0 0 260 155" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+                            '<circle class="mol-halo" cx="130" cy="24" r="15" fill="#10b981"/>' +
+                            '<circle class="mol-halo" cx="62" cy="70" r="13" fill="#34d399"/>' +
+                            '<circle class="mol-halo" cx="198" cy="70" r="13" fill="#34d399"/>' +
+                            '<g class="mol-bond" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<polygon points="130,52 162,70 162,106 130,124 98,106 98,70"/>' +
+                                '<line x1="130" y1="60" x2="155" y2="74"/>' +
+                                '<line x1="155" y1="102" x2="130" y2="116"/>' +
+                                '<line x1="105" y1="102" x2="105" y2="74"/>' +
+                                '<line x1="130" y1="52" x2="130" y2="28"/>' +
+                                '<polyline points="98,70 68,70 50,48"/>' +
+                                '<line x1="68" y1="70" x2="50" y2="94"/>' +
+                                '<polyline points="162,70 192,70 210,48"/>' +
+                                '<line x1="192" y1="70" x2="210" y2="94"/>' +
+                            '</g>' +
+                            '<g class="mol-bond-flow" stroke="#34d399" stroke-width="2.2" stroke-linecap="round">' +
+                                '<polygon points="130,52 162,70 162,106 130,124 98,106 98,70"/>' +
+                                '<polyline points="50,48 68,70 98,70"/>' +
+                                '<polyline points="210,48 192,70 162,70"/>' +
+                            '</g>' +
+                            '<g class="mol-atom-node" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">' +
+                                '<circle cx="130" cy="24" r="5.5" fill="#059669"/>' +
+                                '<text x="140" y="28" fill="#059669">OH</text>' +
+                                '<circle cx="50" cy="48" r="3.5" fill="#10b981"/>' +
+                                '<circle cx="50" cy="94" r="3.5" fill="#10b981"/>' +
+                                '<circle cx="210" cy="48" r="3.5" fill="#10b981"/>' +
+                                '<circle cx="210" cy="94" r="3.5" fill="#10b981"/>' +
+                            '</g>' +
+                        '</svg>'
+                }
+            ];
+
+            /* ================================================================
+               2. MOUNT FLOATING INTERACTIVE MOLECULES ACROSS THE PAGE
+               Each molecule floats with scroll parallax, responds to hover &
+               touch tilt/ripples, and opens the Compound Inspector on click.
+               ================================================================ */
+            const floatingMoleculeItems = [];
+
+            function mountFloatingMolecules() {
+                floatingMoleculeItems.length = 0;
+
+                COMPOUNDS.forEach(function (comp, idx) {
+                    const hostSection = document.getElementById(comp.sectionId);
+                    if (!hostSection) return;
+
+                    const el = document.createElement('button');
+                    el.type = 'button';
+                    el.className = 'floating-molecule ' + comp.positionClass;
+                    el.style.setProperty('--compound-accent', comp.accent);
+                    el.style.setProperty('--compound-glow', comp.glow);
+                    el.setAttribute('aria-label', 'Inspect floating ' + comp.name + ' (' + comp.formula + ') molecule');
+                    el.title = comp.name + ' (' + comp.formula + ') — Tap or click to inspect';
+
+                    el.innerHTML =
+                        '<div class="mol-float" style="animation-delay: ' + (idx * 0.55).toFixed(2) + 's;">' +
+                            comp.svg +
+                        '</div>' +
+                        '<span class="fm-label px-2.5 py-1 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-md font-mono text-[10px] font-semibold text-slate-800 dark:text-slate-100">' +
+                            comp.name + ' &bull; ' + comp.formula +
+                        '</span>';
+
+                    function applyTilt(clientX, clientY) {
+                        const rect = el.getBoundingClientRect();
+                        if (!rect.width || !rect.height) return;
+                        const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                        const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+                        const tiltY = (px - 0.5) * 22;
+                        const tiltX = (0.5 - py) * 22;
+                        el.classList.add('is-interacting');
+                        el.style.setProperty('--tilt-x', tiltX.toFixed(2) + 'deg');
+                        el.style.setProperty('--tilt-y', tiltY.toFixed(2) + 'deg');
+                    }
+
+                    function resetTilt() {
+                        el.classList.remove('is-interacting');
+                        el.style.setProperty('--tilt-x', '0deg');
+                        el.style.setProperty('--tilt-y', '0deg');
+                    }
+
+                    function spawnRipple(clientX, clientY) {
+                        const rect = el.getBoundingClientRect();
+                        const ripple = document.createElement('span');
+                        ripple.className = 'compound-ripple';
+                        ripple.style.left = (clientX - rect.left) + 'px';
+                        ripple.style.top = (clientY - rect.top) + 'px';
+                        el.appendChild(ripple);
+                        setTimeout(function () { ripple.remove(); }, 760);
+                    }
+
+                    el.addEventListener('pointermove', function (e) {
+                        applyTilt(e.clientX, e.clientY);
+                    }, { passive: true });
+
+                    el.addEventListener('pointerleave', resetTilt, { passive: true });
+
+                    el.addEventListener('touchstart', function (e) {
+                        if (e.touches && e.touches[0]) {
+                            applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+                            spawnRipple(e.touches[0].clientX, e.touches[0].clientY);
+                        }
+                    }, { passive: true });
+
+                    el.addEventListener('touchmove', function (e) {
+                        if (e.touches && e.touches[0]) {
+                            applyTilt(e.touches[0].clientX, e.touches[0].clientY);
+                        }
+                    }, { passive: true });
+
+                    el.addEventListener('touchend', resetTilt, { passive: true });
+                    el.addEventListener('touchcancel', resetTilt, { passive: true });
+
+                    el.addEventListener('click', function (e) {
+                        if (e.clientX || e.clientY) {
+                            spawnRipple(e.clientX, e.clientY);
+                        }
+                        openCompoundModal(comp);
+                    });
+
+                    hostSection.appendChild(el);
+                    floatingMoleculeItems.push({
+                        element: el,
+                        section: hostSection,
+                        speed: comp.parallaxSpeed,
+                        driftAmp: comp.driftAmp,
+                        rotRange: comp.rotRange,
+                        phaseOffset: idx * 1.15
+                    });
+                });
+            }
+
+            /* ================================================================
+               3. INTERACTIVE COMPOUND INSPECTOR MODAL (WITH DRAG/TOUCH 3D TILT)
+               ================================================================ */
+            const cModal = document.getElementById('compound-modal');
+            const cModalCloseBtn = document.getElementById('cmodal-close-btn');
+            const cModalClass = document.getElementById('cmodal-class');
+            const cModalFormula = document.getElementById('cmodal-formula');
+            const cModalMw = document.getElementById('cmodal-mw');
+            const cModalTitle = document.getElementById('cmodal-title');
+            const cModalIupac = document.getElementById('cmodal-iupac');
+            const cModalStage = document.getElementById('cmodal-stage');
+            const cModalSvgHost = document.getElementById('cmodal-svg-host');
+            const cModalDesc = document.getElementById('cmodal-desc');
+            const cModalPharmacophore = document.getElementById('cmodal-pharmacophore');
+            const cModalTarget = document.getElementById('cmodal-target');
+            let cModalReturnFocus = null;
+
+            function openCompoundModal(comp) {
+                if (!cModal) return;
+                cModalReturnFocus = document.activeElement;
+                cModalClass.textContent = comp.classLabel;
+                cModalClass.className = 'px-3 py-1 rounded-lg font-mono text-xs font-semibold ' + comp.badgeClass;
+                cModalFormula.textContent = comp.formula;
+                cModalMw.textContent = 'MW: ' + comp.mw;
+                cModalTitle.textContent = comp.name;
+                cModalIupac.textContent = 'IUPAC: ' + comp.iupac;
+                cModalDesc.textContent = comp.description;
+                cModalPharmacophore.textContent = comp.pharmacophore;
+                cModalTarget.textContent = comp.target;
+
+                if (cModalSvgHost) {
+                    cModalSvgHost.style.setProperty('--compound-accent', comp.accent);
+                    cModalSvgHost.style.color = comp.accent;
+                    cModalSvgHost.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg)';
+                    cModalSvgHost.innerHTML = comp.svg;
+                }
+
+                cModal.classList.remove('hidden');
+                cModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                if (cModalCloseBtn) cModalCloseBtn.focus();
+            }
+
+            function closeCompoundModal() {
+                if (!cModal) return;
+                cModal.classList.add('hidden');
+                cModal.classList.remove('flex');
+                document.body.style.overflow = '';
+                if (cModalReturnFocus && typeof cModalReturnFocus.focus === 'function') {
+                    cModalReturnFocus.focus();
+                }
+            }
+
+            if (cModalCloseBtn) cModalCloseBtn.addEventListener('click', closeCompoundModal);
+            if (cModal) {
+                cModal.addEventListener('click', function (e) {
+                    if (e.target === cModal) closeCompoundModal();
+                });
+            }
+
+            // Interactive hover/drag/touch 3D tilt inside the magnified Compound Inspector stage
+            if (cModalStage && cModalSvgHost) {
+                function tiltModalSvg(clientX, clientY) {
+                    const rect = cModalStage.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const px = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+                    const py = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+                    const ry = (px - 0.5) * 34;
+                    const rx = (0.5 - py) * 30;
+                    cModalSvgHost.style.transform = 'perspective(700px) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg) scale(1.04)';
+                }
+
+                function resetModalSvg() {
+                    cModalSvgHost.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+                }
+
+                cModalStage.addEventListener('pointermove', function (e) {
+                    tiltModalSvg(e.clientX, e.clientY);
+                }, { passive: true });
+                cModalStage.addEventListener('pointerleave', resetModalSvg, { passive: true });
+                cModalStage.addEventListener('touchmove', function (e) {
+                    if (e.touches && e.touches[0]) {
+                        tiltModalSvg(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+                cModalStage.addEventListener('touchend', resetModalSvg, { passive: true });
+            }
+
+            /* ================================================================
+               4. DNA A FLOATING INTERACTIVE CANVAS (ABOVE THE DNA STRUCTURE)
+               Frameless double helix floating with scroll, hover & touch spin.
+               ================================================================ */
+            const dnaCanvas = document.getElementById('dnaCanvas');
+            const dnaDecor = document.getElementById('dnaDecor');
+            const dnaFloatingZone = document.getElementById('dna-floating-zone');
+
+            const dnaConfig = {
+                speed: 0.42,
+                turns: 2.0,
+                strand1Front: '#2979ff',
+                strand1Back: 'rgba(41, 121, 255, 0.35)',
+                strand2Front: '#9c6ade',
+                strand2Back: 'rgba(156, 106, 222, 0.35)',
+                baseColors: ['#f26b6b', '#5c9ce6', '#4ec97b', '#f5b436']
+            };
+
+            let dnaPhase = 0;
+            let dnaEnergyBoost = 0;
+            let dnaScrollImpulse = 0;
+            const dnaPointer = { x: -999, y: -999, active: false, dragging: false, lastX: 0 };
+            const dnaSparks = [];
+
+            function resizeDnaCanvas() {
+                if (!dnaCanvas || !dnaDecor) return;
+                const rect = dnaDecor.getBoundingClientRect();
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                dnaCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+                dnaCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+                const ctx = dnaCanvas.getContext('2d');
+                if (ctx) {
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+            }
+
+            function emitDnaSparks(x, y) {
+                for (let i = 0; i < 14; i++) {
+                    const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.35;
+                    const speed = 1.3 + Math.random() * 2.6;
+                    dnaSparks.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 1,
+                        radius: 2 + Math.random() * 2.4,
+                        color: dnaConfig.baseColors[i % dnaConfig.baseColors.length]
+                    });
+                }
+            }
+
+            function drawDnaDot(ctx, x, y, z, color, radiusBoost) {
+                ctx.beginPath();
+                ctx.arc(x, y, (z > 0.1 ? 5.5 : 3.1) + radiusBoost, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+            }
+
+            function drawDnaA() {
+                if (!dnaCanvas || !dnaDecor) return;
+                const ctx = dnaCanvas.getContext('2d');
+                if (!ctx) return;
+
+                const width = dnaDecor.clientWidth;
+                const height = dnaDecor.clientHeight;
+                ctx.clearRect(0, 0, width, height);
+
+                const padX = 24;
+                const drawWidth = Math.max(10, width - padX * 2);
+                const centerY = height / 2;
+                const baseAmp = height * 0.36;
+                const totalPoints = 140;
+                const numRungs = Math.max(10, Math.round(dnaConfig.turns * 9));
+                const renderQueue = [];
+
+                // Soft interactive glow around pointer/touch
+                if (dnaPointer.active) {
+                    const glow = ctx.createRadialGradient(dnaPointer.x, dnaPointer.y, 0, dnaPointer.x, dnaPointer.y, 145);
+                    glow.addColorStop(0, 'rgba(41, 121, 255, 0.22)');
+                    glow.addColorStop(0.5, 'rgba(156, 106, 222, 0.10)');
+                    glow.addColorStop(1, 'rgba(156, 106, 222, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.fillRect(0, 0, width, height);
+                }
+
+                // Helper: Smooth local wave distortion near pointer/touch
+                function getPointWave(x, t) {
+                    let ampMod = baseAmp * (1 + dnaEnergyBoost * 0.14);
+                    let phaseShift = 0;
+                    if (dnaPointer.active) {
+                        const dx = x - dnaPointer.x;
+                        const proximity = Math.exp(-(dx * dx) / 11500);
+                        ampMod += proximity * 14;
+                        phaseShift = proximity * ((dnaPointer.y - centerY) / Math.max(40, centerY)) * 0.9;
+                    }
+                    const angle = t * Math.PI * 2 * dnaConfig.turns + dnaPhase + phaseShift;
+                    return { angle: angle, amp: ampMod };
+                }
+
+                // Strand segments
+                for (let i = 0; i < totalPoints; i++) {
+                    const t1 = i / totalPoints;
+                    const t2 = (i + 1) / totalPoints;
+                    const x1 = padX + t1 * drawWidth;
+                    const x2 = padX + t2 * drawWidth;
+                    const w1 = getPointWave(x1, t1);
+                    const w2 = getPointWave(x2, t2);
+
+                    renderQueue.push({
+                        type: 'strand',
+                        x1: x1,
+                        y1: centerY + Math.sin(w1.angle) * w1.amp,
+                        x2: x2,
+                        y2: centerY + Math.sin(w2.angle) * w2.amp,
+                        z: (Math.cos(w1.angle) + Math.cos(w2.angle)) / 2,
+                        front: dnaConfig.strand1Front,
+                        back: dnaConfig.strand1Back
+                    });
+
+                    renderQueue.push({
+                        type: 'strand',
+                        x1: x1,
+                        y1: centerY + Math.sin(w1.angle + Math.PI) * w1.amp,
+                        x2: x2,
+                        y2: centerY + Math.sin(w2.angle + Math.PI) * w2.amp,
+                        z: (Math.cos(w1.angle + Math.PI) + Math.cos(w2.angle + Math.PI)) / 2,
+                        front: dnaConfig.strand2Front,
+                        back: dnaConfig.strand2Back
+                    });
+                }
+
+                // Base-pair rungs & terminal dots
+                for (let i = 0; i < numRungs; i++) {
+                    const t = (i + 0.5) / numRungs;
+                    const x = padX + t * drawWidth;
+                    const w = getPointWave(x, t);
+                    const y1 = centerY + Math.sin(w.angle) * w.amp;
+                    const z1 = Math.cos(w.angle);
+                    const y2 = centerY + Math.sin(w.angle + Math.PI) * w.amp;
+                    const z2 = Math.cos(w.angle + Math.PI);
+
+                    let boost = 0;
+                    if (dnaPointer.active) {
+                        const dx = x - dnaPointer.x;
+                        boost = Math.exp(-(dx * dx) / 7000) * 2.2;
+                    }
+
+                    renderQueue.push({
+                        type: 'rung',
+                        x: x,
+                        y1: y1,
+                        z1: z1,
+                        y2: y2,
+                        z2: z2,
+                        z: (z1 + z2) / 2,
+                        boost: boost,
+                        color1: dnaConfig.baseColors[i % dnaConfig.baseColors.length],
+                        color2: dnaConfig.baseColors[(i + 1) % dnaConfig.baseColors.length]
+                    });
+                }
+
+                // Depth sort back-to-front
+                renderQueue.sort(function (a, b) { return a.z - b.z; });
+
+                // Render helix elements
+                renderQueue.forEach(function (item) {
+                    if (item.type === 'strand') {
+                        const isFront = item.z > 0;
+                        ctx.beginPath();
+                        ctx.moveTo(item.x1, item.y1);
+                        ctx.lineTo(item.x2, item.y2);
+                        ctx.strokeStyle = isFront ? item.front : item.back;
+                        ctx.lineWidth = isFront ? 4.5 : 2;
+                        ctx.lineCap = 'round';
+                        ctx.stroke();
+                    } else {
+                        const midY = (item.y1 + item.y2) / 2;
+
+                        ctx.beginPath();
+                        ctx.moveTo(item.x, item.y1);
+                        ctx.lineTo(item.x, midY);
+                        ctx.strokeStyle = item.color1;
+                        ctx.globalAlpha = item.z1 > 0 ? 0.92 : 0.35;
+                        ctx.lineWidth = 2 + item.boost * 0.4;
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.moveTo(item.x, midY);
+                        ctx.lineTo(item.x, item.y2);
+                        ctx.strokeStyle = item.color2;
+                        ctx.globalAlpha = item.z2 > 0 ? 0.92 : 0.35;
+                        ctx.lineWidth = 2 + item.boost * 0.4;
+                        ctx.stroke();
+
+                        ctx.globalAlpha = 1;
+                        drawDnaDot(ctx, item.x, item.y1, item.z1, item.color1, item.boost);
+                        drawDnaDot(ctx, item.x, item.y2, item.z2, item.color2, item.boost);
+                    }
+                });
+
+                // Render tap/click nucleotide spark particles
+                for (let i = dnaSparks.length - 1; i >= 0; i--) {
+                    const sp = dnaSparks[i];
+                    sp.x += sp.vx;
+                    sp.y += sp.vy;
+                    sp.vx *= 0.96;
+                    sp.vy *= 0.96;
+                    sp.life -= 0.028;
+                    if (sp.life <= 0) {
+                        dnaSparks.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = sp.life;
+                    ctx.fillStyle = sp.color;
+                    ctx.beginPath();
+                    ctx.arc(sp.x, sp.y, sp.radius * sp.life, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Advance phase with smooth speed + scroll impulse + boost
+                dnaPhase += 0.024 * (dnaConfig.speed + dnaEnergyBoost * 1.6) + dnaScrollImpulse;
+                dnaEnergyBoost *= 0.95;
+                dnaScrollImpulse *= 0.88;
+
+                window.requestAnimationFrame(drawDnaA);
+            }
+
+            if (dnaDecor) {
+                function updateDnaPointer(clientX, clientY) {
+                    const rect = dnaDecor.getBoundingClientRect();
+                    const x = clientX - rect.left;
+                    const y = clientY - rect.top;
+                    if (dnaPointer.dragging) {
+                        dnaPhase += (x - dnaPointer.lastX) * 0.015;
+                    }
+                    dnaPointer.lastX = x;
+                    dnaPointer.x = x;
+                    dnaPointer.y = y;
+                    dnaPointer.active = true;
+                    dnaDecor.classList.add('is-interacting');
+                }
+
+                dnaDecor.addEventListener('pointermove', function (e) {
+                    updateDnaPointer(e.clientX, e.clientY);
+                }, { passive: true });
+
+                dnaDecor.addEventListener('pointerdown', function (e) {
+                    dnaPointer.dragging = true;
+                    updateDnaPointer(e.clientX, e.clientY);
+                    dnaEnergyBoost = Math.min(1.5, dnaEnergyBoost + 0.65);
+                    emitDnaSparks(dnaPointer.x, dnaPointer.y);
+                }, { passive: true });
+
+                window.addEventListener('pointerup', function () {
+                    dnaPointer.dragging = false;
+                }, { passive: true });
+
+                dnaDecor.addEventListener('pointerleave', function () {
+                    dnaPointer.active = false;
+                    dnaPointer.dragging = false;
+                    dnaDecor.classList.remove('is-interacting');
+                }, { passive: true });
+
+                dnaDecor.addEventListener('touchstart', function (e) {
+                    if (e.touches && e.touches[0]) {
+                        dnaPointer.dragging = true;
+                        updateDnaPointer(e.touches[0].clientX, e.touches[0].clientY);
+                        dnaEnergyBoost = Math.min(1.5, dnaEnergyBoost + 0.65);
+                        emitDnaSparks(dnaPointer.x, dnaPointer.y);
+                    }
+                }, { passive: true });
+
+                dnaDecor.addEventListener('touchmove', function (e) {
+                    if (e.touches && e.touches[0]) {
+                        updateDnaPointer(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+
+                dnaDecor.addEventListener('touchend', function () {
+                    dnaPointer.active = false;
+                    dnaPointer.dragging = false;
+                    dnaDecor.classList.remove('is-interacting');
+                }, { passive: true });
+            }
+
+            /* ================================================================
+               5. RESEARCH & PROJECT DATASET + FILTERING + MODAL
+               ================================================================ */
+            const PROJECTS = [
+                {
+                    id: 'flow-reactor',
+                    category: 'hardware',
+                    tag: 'Hardware & Automation',
+                    title: 'Arduino-Based Continuous Flow Chemical Reactor',
+                    context: 'Independent Lab Hardware Project • ICT Mumbai',
+                    summary: 'Engineered a microcontroller-regulated continuous flow reactor platform to transition benchtop organic synthesis toward automated, reproducible fluidic control.',
+                    description: 'Designed and assembled an independent laboratory-scale continuous flow reactor controlled via Arduino microcontrollers. The system bridges chemical process engineering with accessible hardware automation, enabling precise management of residence time, reagent delivery, and reaction parameters.',
+                    bullets: [
+                        'Integrated Arduino microcontroller control loops with fluidic delivery components for continuous benchtop operation.',
+                        'Applied chemical engineering fluid dynamics principles to improve reaction reproducibility and heat/mass transfer over batch setups.',
+                        'Established a modular foundation for future AI-driven real-time parameter optimization in continuous chemical synthesis.'
+                    ],
+                    stack: ['Arduino', 'Continuous Flow Chemistry', 'Fluid Dynamics', 'Process Automation', 'Hardware Prototyping']
+                },
+                {
+                    id: 'generative-ai-drug',
+                    category: 'ai',
+                    tag: 'AI & In Silico',
+                    title: 'Generative AI & High-Throughput Virtual Screening Pipeline',
+                    context: 'NPTEL IIT (BHU) Varanasi Capstone & Independent Computational Work',
+                    summary: 'Deployed deep generative architectures (GAN, VAE, GNN, RNN), AI-assisted docking, and MD trajectory analysis for end-to-end de novo lead optimization.',
+                    description: 'Built and executed end-to-end machine learning workflows in Python for computer-aided drug discovery. Combined structure-based modeling (Schrödinger and AI-assisted docking) with deep generative architectures to propose, filter, and optimize novel drug-like chemical scaffolds.',
+                    bullets: [
+                        'Implemented deep generative models (GANs, VAEs, GNNs, RNNs) for de novo molecular generation and multi-parameter optimization.',
+                        'Executed AI-assisted molecular docking and Molecular Dynamics (MD) trajectory analysis to evaluate high-fidelity binding affinities.',
+                        'Conducted pharmacophore- and similarity-based ultra-large virtual screening paired with ML-assisted ADMET, bioactivity, and solubility prediction.'
+                    ],
+                    stack: ['Python', 'GAN / VAE / GNN', 'Schrödinger', 'AI Docking', 'MD Trajectories', 'ADMET Modeling']
+                },
+                {
+                    id: 'heterocycle-synthesis',
+                    category: 'wetlab',
+                    tag: 'Wet-Lab & Biocatalysis',
+                    title: 'Multi-Step Synthesis of Indolizine & Coumarin Derivatives',
+                    context: 'Medicinal & Organic Chemistry Research • ICT Mumbai',
+                    summary: 'Executed benchtop multi-step organic synthesis and biocatalytic pathways for biologically relevant heterocyclic therapeutic scaffolds.',
+                    description: 'Synthesized structurally diverse indolizine and coumarin derivatives at the laboratory bench, incorporating green biocatalytic transformations alongside traditional organic synthesis to connect computational ligand predictions with physical execution.',
+                    bullets: [
+                        'Performed multi-step benchtop synthesis and purification of indolizine and coumarin heterocyclic scaffolds.',
+                        'Explored biocatalyst-assisted green synthesis routes to improve selectivity and environmental sustainability.',
+                        'Paired physical synthesis outputs with computational docking and structure-activity evaluation.'
+                    ],
+                    stack: ['Organic Synthesis', 'Indolizines', 'Coumarins', 'Biocatalysis', 'Green Chemistry']
+                },
+                {
+                    id: 'lipid-nanoemulsions',
+                    category: 'wetlab',
+                    tag: 'Formulations & AI',
+                    title: 'Lipid Nanoemulsion Formulation & Predictive Stability',
+                    context: 'Pharmaceutical Technology & Predictive Modeling',
+                    summary: 'Investigated physical formulation bottlenecks in lipid nanoemulsions, combining wet-lab formulation science with ML-assisted solubility and stability profiling.',
+                    description: 'Addressed post-discovery pharmaceutical development challenges by focusing on lipid-based drug delivery systems. Combined formulation chemistry principles with predictive ML frameworks for aqueous solubility and thermodynamic stability.',
+                    bullets: [
+                        'Evaluated formulation parameters governing the physical and thermodynamic stability of lipid nanoemulsions.',
+                        'Integrated ML-assisted aqueous solubility and ADMET predictions to streamline early formulation screening.',
+                        'Developing manuscript insights bridging computational drug discovery with real-world formulation viability.'
+                    ],
+                    stack: ['Lipid Nanoemulsions', 'Thermodynamic Stability', 'ML Solubility Prediction', 'ADMET', 'Formulation Science']
+                },
+                {
+                    id: 'igem-2025',
+                    category: 'hardware',
+                    tag: 'Synthetic Biology',
+                    title: 'iGEM 2025 Synthetic Biology Engineering',
+                    context: 'International Genetically Engineered Machine (iGEM) 2025',
+                    summary: 'Contributed to synthetic biology circuit design, interdisciplinary modeling, and team execution for the global iGEM 2025 competition.',
+                    description: 'Represented ICT Mumbai in the global iGEM 2025 synthetic biology arena, working across molecular biology, computational modeling, and engineering design to build and validate functional biological systems under international standards.',
+                    bullets: [
+                        'Collaborated on the conceptual design and modeling of synthetic biological circuits.',
+                        'Connected pharmaceutical chemistry and hardware engineering perspectives within a multidisciplinary student research team.',
+                        'Communicated complex bioengineering deliverables to international judges and scientific stakeholders.'
+                    ],
+                    stack: ['Synthetic Biology', 'iGEM 2025', 'Genetic Circuits', 'Interdisciplinary Modeling', 'Science Communication']
+                },
+                {
+                    id: 'iit-madras-ict',
+                    category: 'ai',
+                    tag: 'Research Internships',
+                    title: 'Academic Research Internships — IIT Madras & ICT Mumbai',
+                    context: 'Undergraduate Research Appointments',
+                    summary: 'Executed independent and collaborative research across Tier-1 Indian technical institutes, resulting in three manuscripts currently in preparation.',
+                    description: 'Conducted intensive academic research across laboratory and computational environments at IIT Madras and ICT Mumbai, developing the end-to-end experimental rigor, literature synthesis, and technical writing required for peer-reviewed publication.',
+                    bullets: [
+                        'Completed research training at IIT Madras and ICT Mumbai spanning chemical technology and computational pharmaceutical sciences.',
+                        'Progressed three distinct undergraduate research streams to the active manuscript-in-preparation stage.',
+                        'Built an integrated research narrative connecting molecular design, wet-lab verification, and process automation.'
+                    ],
+                    stack: ['IIT Madras', 'ICT Mumbai', 'Experimental Design', 'Scientific Writing', '3 Manuscripts in Prep']
+                }
+            ];
+
+            const projectsGrid = document.getElementById('projects-grid');
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const projectSearch = document.getElementById('project-search');
+            const projectResults = document.getElementById('project-results');
+            let activeCategory = 'all';
+            let searchQuery = '';
+
+            function renderProjects() {
+                if (!projectsGrid) return;
+                const normalizedQuery = searchQuery.trim().toLowerCase();
+                const filtered = PROJECTS.filter(function (project) {
+                    const matchesCategory = activeCategory === 'all' || project.category === activeCategory;
+                    const searchableText = [
+                        project.title,
+                        project.tag,
+                        project.context,
+                        project.summary,
+                        project.description
+                    ].concat(project.stack, project.bullets).join(' ').toLowerCase();
+                    return matchesCategory && (!normalizedQuery || searchableText.includes(normalizedQuery));
+                });
+
+                projectsGrid.innerHTML = '';
+                if (projectResults) {
+                    projectResults.textContent = 'Showing ' + filtered.length + ' of ' + PROJECTS.length + ' projects';
+                }
+
+                if (filtered.length === 0) {
+                    const emptyState = document.createElement('p');
+                    emptyState.className = 'md:col-span-2 lg:col-span-3 py-10 text-center text-sm text-slate-500 dark:text-slate-400';
+                    emptyState.textContent = 'No projects match your search. Try another keyword or category.';
+                    projectsGrid.appendChild(emptyState);
+                    return;
+                }
+
+                filtered.forEach(function (project) {
+                    const card = document.createElement('article');
+                    card.className = 'group flex flex-col justify-between p-6 rounded-2xl bg-white/75 dark:bg-slate-900/70 backdrop-blur-md border border-white/70 dark:border-slate-800/80 hover:border-lab-500 dark:hover:border-lab-500 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all cursor-pointer';
+                    card.setAttribute('tabindex', '0');
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('aria-label', 'View details for ' + project.title);
+
+                    const stackHTML = project.stack.slice(0, 3).map(function (tech) {
+                        return '<span class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700 font-mono text-[11px] text-slate-600 dark:text-slate-300">' + tech + '</span>';
+                    }).join('');
+
+                    card.innerHTML =
+                        '<div>' +
+                            '<div class="flex items-center justify-between gap-2">' +
+                                '<span class="px-2.5 py-1 rounded-lg bg-lab-50/90 dark:bg-lab-900/50 text-lab-700 dark:text-lab-200 font-mono text-[11px] font-semibold">' + project.tag + '</span>' +
+                                '<svg class="w-4 h-4 text-slate-400 group-hover:text-lab-600 dark:group-hover:text-lab-500 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">' +
+                                    '<path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M7 7h10v10"></path>' +
+                                '</svg>' +
+                            '</div>' +
+                            '<h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white group-hover:text-lab-700 dark:group-hover:text-lab-500 transition-colors">' + project.title + '</h3>' +
+                            '<p class="mt-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">' + project.context + '</p>' +
+                            '<p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">' + project.summary + '</p>' +
+                        '</div>' +
+                        '<div class="mt-5 pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-1.5">' +
+                            stackHTML +
+                        '</div>';
+
+                    card.addEventListener('click', function () { openModal(project); });
+                    card.addEventListener('keydown', function (e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openModal(project);
+                        }
+                    });
+
+                    projectsGrid.appendChild(card);
+                });
+            }
+
+            filterButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    activeCategory = btn.getAttribute('data-filter');
+                    filterButtons.forEach(function (b) {
+                        b.className = 'filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white/75 text-slate-700 hover:bg-white dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-700';
+                        b.setAttribute('aria-pressed', 'false');
+                    });
+                    btn.className = 'filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-900 text-white dark:bg-lab-500 dark:text-slate-950 shadow-sm';
+                    btn.setAttribute('aria-pressed', 'true');
+                    renderProjects();
+                });
+            });
+
+            if (projectSearch) {
+                projectSearch.addEventListener('input', function () {
+                    searchQuery = projectSearch.value;
+                    renderProjects();
+                });
+            }
+
+            /* ================================================================
+               6. ACCESSIBLE PROJECT DETAIL MODAL LOGIC
+               ================================================================ */
+            const modal = document.getElementById('project-modal');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalTag = document.getElementById('modal-tag');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContext = document.getElementById('modal-context');
+            const modalDesc = document.getElementById('modal-description');
+            const modalBullets = document.getElementById('modal-bullets');
+            const modalStack = document.getElementById('modal-stack');
+            let modalReturnFocus = null;
+
+            function openModal(project) {
+                if (!modal) return;
+                modalReturnFocus = document.activeElement;
+                modalTag.textContent = project.tag;
+                modalTitle.textContent = project.title;
+                modalContext.textContent = project.context;
+                modalDesc.textContent = project.description;
+
+                modalBullets.innerHTML = project.bullets.map(function (item) {
+                    return '<li class="flex items-start gap-2.5">' +
+                        '<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-lab-600 dark:bg-lab-500 shrink-0"></span>' +
+                        '<span>' + item + '</span>' +
+                    '</li>';
+                }).join('');
+
+                modalStack.innerHTML = project.stack.map(function (tech) {
+                    return '<span class="px-3 py-1 rounded-xl bg-stone-100 dark:bg-slate-800 text-xs font-mono font-medium text-slate-700 dark:text-slate-300">' + tech + '</span>';
+                }).join('');
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                if (modalCloseBtn) modalCloseBtn.focus();
+            }
+
+            function closeModal() {
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+                if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') {
+                    modalReturnFocus.focus();
+                }
+            }
+
+            if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+            if (modal) {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === modal) closeModal();
+                });
+            }
+
+            document.addEventListener('keydown', function (e) {
+                const projectOpen = modal && !modal.classList.contains('hidden');
+                const compoundOpen = cModal && !cModal.classList.contains('hidden');
+                if (!projectOpen && !compoundOpen) return;
+
+                if (e.key === 'Escape') {
+                    if (compoundOpen) closeCompoundModal();
+                    if (projectOpen) closeModal();
+                    return;
+                }
+
+                if (e.key === 'Tab') {
+                    const activeDialog = compoundOpen ? cModal : modal;
+                    const focusable = activeDialog.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])');
+                    if (focusable.length === 0) return;
+                    const first = focusable[0];
+                    const last = focusable[focusable.length - 1];
+                    if (e.shiftKey && document.activeElement === first) {
+                        e.preventDefault();
+                        last.focus();
+                    } else if (!e.shiftKey && document.activeElement === last) {
+                        e.preventDefault();
+                        first.focus();
+                    }
+                }
+            });
+
+            /* ================================================================
+               7. THEME TOGGLE, MOBILE DRAWER & CLIPBOARD COPY WITH TOAST
+               ================================================================ */
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function () {
+                    const isDark = document.documentElement.classList.toggle('dark');
+                    try {
+                        localStorage.setItem('shubham-portfolio-theme', isDark ? 'dark' : 'light');
+                    } catch (err) {
+                        // Ignore storage errors in sandboxed iframes
+                    }
+                });
+            }
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function () {
+                    const expanded = mobileMenu.classList.toggle('hidden') === false;
+                    mobileMenuBtn.setAttribute('aria-expanded', String(expanded));
+                });
+
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            let toastTimer = null;
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                const toastMsg = document.getElementById('toast-message');
+                if (!toast || !toastMsg) return;
+
+                toastMsg.textContent = message;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 2600);
+            }
+            window.__showPortfolioToast = showToast;
+
+            function copyEmailToClipboard() {
+                const emailEl = document.getElementById('contact-email-text');
+                const emailText = emailEl ? emailEl.textContent.trim() : 'shubham.research@ictmumbai.edu.in';
+
+                try {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = emailText;
+                    tempInput.setAttribute('readonly', '');
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    showToast('Copied: ' + emailText);
+                } catch (err) {
+                    showToast('Email: ' + emailText);
+                }
+            }
+
+            const heroCopyBtn = document.getElementById('hero-copy-email');
+            const footerCopyBtn = document.getElementById('footer-copy-email');
+            if (heroCopyBtn) heroCopyBtn.addEventListener('click', copyEmailToClipboard);
+            if (footerCopyBtn) footerCopyBtn.addEventListener('click', copyEmailToClipboard);
+
+            /* ================================================================
+               8. HERO INTERACTIVE MOLECULAR GRAPH CANVAS
+               ================================================================ */
+            const heroCanvas = document.getElementById('molecular-canvas');
+            const canvasContainer = document.getElementById('hero-canvas-container');
+            const interactionTarget = canvasContainer ? canvasContainer.parentElement : null;
+            let nodes = [];
+            const pointer = { x: 0, y: 0, active: false, strength: 0 };
+
+            function initMolecularNodes(width, height) {
+                const count = Math.min(38, Math.max(16, Math.floor((width * height) / 25000)));
+                nodes = [];
+                for (let i = 0; i < count; i++) {
+                    nodes.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        r: Math.random() * 2 + 2,
+                        hue: 165 + Math.random() * 90
+                    });
+                }
+            }
+
+            function resizeHeroCanvas() {
+                if (!heroCanvas || !canvasContainer) return;
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const rect = canvasContainer.getBoundingClientRect();
+                heroCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+                heroCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+                const ctx = heroCanvas.getContext('2d');
+                if (ctx) {
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                }
+                initMolecularNodes(rect.width, rect.height);
+            }
+
+            function animateMolecules() {
+                if (!heroCanvas || !canvasContainer) return;
+                const ctx = heroCanvas.getContext('2d');
+                if (!ctx) return;
+
+                const rect = canvasContainer.getBoundingClientRect();
+                const width = rect.width;
+                const height = rect.height;
+                const isDark = document.documentElement.classList.contains('dark');
+
+                ctx.clearRect(0, 0, width, height);
+                const maxDist = 140;
+
+                if (pointer.strength > 0.01) {
+                    const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 190);
+                    glow.addColorStop(0, 'rgba(34, 211, 238, ' + (pointer.strength * (isDark ? 0.22 : 0.14)).toFixed(3) + ')');
+                    glow.addColorStop(1, 'rgba(99, 102, 241, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.fillRect(0, 0, width, height);
+                }
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const n = nodes[i];
+                    if (pointer.active || pointer.strength > 0.01) {
+                        const dx = n.x - pointer.x;
+                        const dy = n.y - pointer.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance > 0 && distance < 150) {
+                            const force = (1 - distance / 150) * 0.012 * pointer.strength;
+                            n.vx += (dx / distance) * force;
+                            n.vy += (dy / distance) * force;
+                        }
+                    }
+                    n.vx *= 0.995;
+                    n.vy *= 0.995;
+                    n.x += n.vx;
+                    n.y += n.vy;
+
+                    if (n.x < 0 || n.x > width) n.vx *= -1;
+                    if (n.y < 0 || n.y > height) n.vy *= -1;
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const m = nodes[j];
+                        const dx = n.x - m.x;
+                        const dy = n.y - m.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < maxDist) {
+                            const alpha = (1 - dist / maxDist) * (isDark ? 0.34 : 0.26);
+                            ctx.strokeStyle = 'hsla(' + ((n.hue + m.hue) / 2).toFixed(0) + ', 75%, ' + (isDark ? '65%' : '38%') + ', ' + alpha.toFixed(3) + ')';
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(n.x, n.y);
+                            ctx.lineTo(m.x, m.y);
+                            ctx.stroke();
+                        }
+                    }
+
+                    ctx.fillStyle = 'hsla(' + n.hue.toFixed(0) + ', 78%, ' + (isDark ? '65%' : '38%') + ', ' + (isDark ? '0.82' : '0.68') + ')';
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                if (!pointer.active) pointer.strength *= 0.94;
+                window.requestAnimationFrame(animateMolecules);
+            }
+
+            if (interactionTarget) {
+                function updateHeroPointer(event) {
+                    const rect = canvasContainer.getBoundingClientRect();
+                    pointer.x = event.clientX - rect.left;
+                    pointer.y = event.clientY - rect.top;
+                    pointer.active = true;
+                    pointer.strength = 1;
+                }
+
+                interactionTarget.addEventListener('pointermove', updateHeroPointer, { passive: true });
+                interactionTarget.addEventListener('pointerdown', updateHeroPointer, { passive: true });
+                interactionTarget.addEventListener('pointerup', function () { pointer.active = false; }, { passive: true });
+                interactionTarget.addEventListener('pointercancel', function () { pointer.active = false; }, { passive: true });
+                interactionTarget.addEventListener('pointerleave', function () { pointer.active = false; }, { passive: true });
+            }
+
+            /* ================================================================
+               9. SCROLL-CRAFT CHOREOGRAPHY ENGINE
+               Smoothed scroll progress, section depth staging, kinetic parallax,
+               floating bioactive molecule drift, DNA A scroll spin, & shader morph.
+               ================================================================ */
+            function initScrollCraftEngine() {
+                const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const revealEls = Array.from(document.querySelectorAll('[data-sc-reveal]'));
+                const parallaxEls = Array.from(document.querySelectorAll('[data-sc-parallax]'));
+                const stageEls = Array.from(document.querySelectorAll('[data-sc-stage]'));
+                const sections = Array.from(document.querySelectorAll('[data-sc-section]'));
+                const railDots = Array.from(document.querySelectorAll('[data-sc-rail]'));
+                const ambientEl = document.getElementById('page-shader-ambient');
+                const illustrations = Array.from(document.querySelectorAll('[data-scroll-illustration]'))
+                    .map(function (element) { return { element: element, section: element.closest('section') }; })
+                    .filter(function (item) { return item.section; });
+
+                if (prefersReduced) {
+                    revealEls.forEach(function (el) { el.classList.add('sc-in-view'); });
+                    illustrations.forEach(function (item) { item.element.classList.add('is-visible'); });
+                    return;
+                }
+
+                // Staggered Scroll-Craft reveal observer
+                if ('IntersectionObserver' in window) {
+                    const revealObserver = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('sc-in-view');
+                                revealObserver.unobserve(entry.target);
+                            }
+                        });
+                    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.05 });
+
+                    revealEls.forEach(function (el) { revealObserver.observe(el); });
+
+                    const artObserver = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            const match = illustrations.find(function (item) { return item.section === entry.target; });
+                            if (match) {
+                                match.element.classList.toggle('is-visible', entry.isIntersecting);
+                            }
+                        });
+                    }, { rootMargin: '10% 0px 10% 0px', threshold: 0 });
+
+                    illustrations.forEach(function (item) { artObserver.observe(item.section); });
+                } else {
+                    revealEls.forEach(function (el) { el.classList.add('sc-in-view'); });
+                    illustrations.forEach(function (item) { item.element.classList.add('is-visible'); });
+                }
+
+                let smoothProgress = 0;
+                let lastScrollY = window.scrollY || 0;
+                let velocity = 0;
+
+                function tickScrollCraft() {
+                    const vh = window.innerHeight || 1;
+                    const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+                    const currentY = window.scrollY || 0;
+                    const targetProgress = Math.max(0, Math.min(1, currentY / maxScroll));
+
+                    // Smooth interpolation + scroll velocity for organic momentum
+                    const deltaY = currentY - lastScrollY;
+                    lastScrollY = currentY;
+                    velocity = velocity * 0.85 + deltaY * 0.15;
+                    smoothProgress += (targetProgress - smoothProgress) * 0.14;
+
+                    // Feed scroll momentum gently into DNA A spin
+                    if (Math.abs(deltaY) > 0.5) {
+                        dnaScrollImpulse += Math.max(-0.04, Math.min(0.04, deltaY * 0.00055));
+                    }
+
+                    document.documentElement.style.setProperty('--sc-global-progress', smoothProgress.toFixed(4));
+                    document.documentElement.style.setProperty('--sc-velocity', velocity.toFixed(2));
+
+                    // Update ambient shader glow spot continuously through the bottom of the page
+                    if (ambientEl) {
+                        const spotX = 20 + Math.sin(smoothProgress * Math.PI * 2) * 34 + 28;
+                        const spotY = 18 + smoothProgress * 64;
+                        ambientEl.style.setProperty('--shader-spot-x', spotX.toFixed(1) + '%');
+                        ambientEl.style.setProperty('--shader-spot-y', spotY.toFixed(1) + '%');
+                    }
+
+                    // Sync Paper Design WebGL shader scroll uniforms
+                    if (typeof window.__updatePageShaderScroll === 'function') {
+                        window.__updatePageShaderScroll(smoothProgress);
+                    }
+
+                    // Kinetic parallax elements
+                    parallaxEls.forEach(function (el) {
+                        const speed = parseFloat(el.getAttribute('data-sc-speed') || '0.1');
+                        const rect = el.getBoundingClientRect();
+                        if (rect.bottom < -120 || rect.top > vh + 120) return;
+                        const offset = (rect.top + rect.height / 2 - vh / 2) * speed * -0.15;
+                        el.style.setProperty('--sc-y', offset.toFixed(2) + 'px');
+                    });
+
+                    // Subtle perspective depth staging on card grids
+                    stageEls.forEach(function (el) {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.bottom < -150 || rect.top > vh + 150) return;
+                        const norm = Math.max(-1, Math.min(1, (rect.top - vh * 0.35) / vh));
+                        const tilt = norm * 2.1;
+                        const shiftY = norm * 10;
+                        el.style.setProperty('--sc-stage-tilt', tilt.toFixed(2) + 'deg');
+                        el.style.setProperty('--sc-stage-y', shiftY.toFixed(2) + 'px');
+                    });
+
+                    // Scientific SVG illustrations parallax & rotation
+                    illustrations.forEach(function (item) {
+                        const rect = item.section.getBoundingClientRect();
+                        const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+                        const py = Math.sin(p * Math.PI) * 56 - 28;
+                        const rot = (p - 0.5) * 12;
+                        item.element.style.setProperty('--scroll-parallax', py.toFixed(1) + 'px');
+                        item.element.style.setProperty('--scroll-rotation', rot.toFixed(1) + 'deg');
+                    });
+
+                    // Floating Interactive Bioactive Molecules scroll-linked drift & rotation
+                    floatingMoleculeItems.forEach(function (item) {
+                        const rect = item.section.getBoundingClientRect();
+                        if (rect.bottom < -220 || rect.top > vh + 220) return;
+                        const p = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+                        const centered = p - 0.5;
+                        const yShift = centered * -130 * item.speed;
+                        const xDrift = Math.sin(p * Math.PI * 1.6 + item.phaseOffset) * item.driftAmp;
+                        const rot = centered * item.rotRange * 2;
+                        item.element.style.setProperty('--fm-y', yShift.toFixed(1) + 'px');
+                        item.element.style.setProperty('--fm-x', xDrift.toFixed(1) + 'px');
+                        item.element.style.setProperty('--fm-rot', rot.toFixed(1) + 'deg');
+                    });
+
+                    // Subtle vertical scroll float for frameless DNA A banner
+                    if (dnaFloatingZone) {
+                        const dnaRect = dnaFloatingZone.getBoundingClientRect();
+                        if (dnaRect.bottom > -120 && dnaRect.top < vh + 120) {
+                            const dnaCenter = (dnaRect.top + dnaRect.height / 2 - vh / 2) / vh;
+                            dnaFloatingZone.style.setProperty('--dna-y', (dnaCenter * -28).toFixed(1) + 'px');
+                        }
+                    }
+
+                    // Active section detection for desktop waypoint rail
+                    let activeId = 'top';
+                    const focusLine = vh * 0.38;
+                    sections.forEach(function (sec) {
+                        const rect = sec.getBoundingClientRect();
+                        if (rect.top <= focusLine && rect.bottom >= focusLine * 0.4) {
+                            activeId = sec.getAttribute('data-sc-section') || activeId;
+                        }
+                    });
+                    railDots.forEach(function (dot) {
+                        dot.setAttribute('data-active', String(dot.getAttribute('data-sc-rail') === activeId));
+                    });
+
+                    window.requestAnimationFrame(tickScrollCraft);
+                }
+
+                window.requestAnimationFrame(tickScrollCraft);
+            }
+
+            /* ================================================================
+               10. INITIALIZE ALL SYSTEMS ON WINDOW LOAD
+               ================================================================ */
+            window.addEventListener('load', function () {
+                const yearEl = document.getElementById('current-year');
+                if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+                mountFloatingMolecules();
+                renderProjects();
+                resizeHeroCanvas();
+                resizeDnaCanvas();
+                animateMolecules();
+                drawDnaA();
+                initScrollCraftEngine();
+            });
+
+            window.addEventListener('resize', function () {
+                resizeHeroCanvas();
+                resizeDnaCanvas();
+            });
+        })();
+    </script>
+
+    <!-- ==================== FULL-PAGE PAPER DESIGN SHADERS MODULE (TOP TO END OF PAGE) ==================== -->
+    <script type="module">
+        const shaderHost = document.getElementById('page-shader');
+        const shaderModeBtn = document.getElementById('shader-mode-btn');
+        const shaderModeLabel = document.getElementById('shader-mode-label');
+
+        if (shaderHost) {
+            try {
+                const Shaders = await import('https://esm.sh/@paper-design/shaders@0.0.82');
+                const { ShaderMount, getShaderColorFromString } = Shaders;
+                const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                // Scroll-evolving color palettes (interpolated continuously from Hero to Footer)
+                const lightStops = [
+                    ['#c9f3ec', '#d6e6ff', '#efe0fa', '#c5e8f7'],
+                    ['#c7f2e3', '#dbe9fe', '#f6def0', '#d2f1e4'],
+                    ['#cde6fb', '#d5e4ff', '#e4dbfc', '#c8f0eb'],
+                    ['#d8e8fa', '#e5e0fb', '#f4e3ec', '#d0efe7'],
+                    ['#cdeae5', '#d5dff8', '#eadcf7', '#cbe6f5']
+                ];
+
+                const darkStops = [
+                    ['#0c2d36', '#10243e', '#261b3a', '#0c302b'],
+                    ['#0c332d', '#112944', '#2e1a3a', '#0d2e38'],
+                    ['#0e2742', '#172347', '#2b1c45', '#0b3235'],
+                    ['#122440', '#1e1c42', '#311b36', '#0d312d'],
+                    ['#0b2b34', '#11223d', '#251a3b', '#0b2c2a']
+                ];
+
+                function lerpHex(hexA, hexB, t) {
+                    const a = parseInt(hexA.slice(1), 16);
+                    const b = parseInt(hexB.slice(1), 16);
+                    const ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
+                    const br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
+                    const rr = Math.round(ar + (br - ar) * t);
+                    const rg = Math.round(ag + (bg - ag) * t);
+                    const rb = Math.round(ab + (bb - ab) * t);
+                    return '#' + ((1 << 24) + (rr << 16) + (rg << 8) + rb).toString(16).slice(1);
+                }
+
+                function getScrollColors(progress) {
+                    const stops = document.documentElement.classList.contains('dark') ? darkStops : lightStops;
+                    const scaled = Math.max(0, Math.min(1, progress)) * (stops.length - 1);
+                    const idx = Math.min(stops.length - 2, Math.floor(scaled));
+                    const localT = scaled - idx;
+                    const from = stops[idx];
+                    const to = stops[idx + 1];
+                    return from.map(function (c, i) { return lerpHex(c, to[i], localT); });
+                }
+
+                const availableModes = [];
+
+                if (Shaders.meshGradientFragmentShader) {
+                    availableModes.push({
+                        name: 'Mesh',
+                        fragment: Shaders.meshGradientFragmentShader,
+                        speed: 0.06,
+                        buildUniforms: function (hexColors, progress) {
+                            return {
+                                u_colors: hexColors.map(getShaderColorFromString),
+                                u_colorsCount: hexColors.length,
+                                u_distortion: 0.34 + progress * 0.16,
+                                u_swirl: 0.18 + Math.sin(progress * Math.PI) * 0.14,
+                                u_grainMixer: 0.04,
+                                u_grainOverlay: 0.02,
+                                u_fit: 2,
+                                u_scale: 1,
+                                u_rotation: progress * 18,
+                                u_originX: 0.5,
+                                u_originY: 0.5,
+                                u_offsetX: 0,
+                                u_offsetY: 0,
+                                u_worldWidth: 0,
+                                u_worldHeight: 0
+                            };
+                        }
+                    });
+                }
+
+                if (Shaders.warpFragmentShader) {
+                    availableModes.push({
+                        name: 'Warp',
+                        fragment: Shaders.warpFragmentShader,
+                        speed: 0.08,
+                        buildUniforms: function (hexColors, progress) {
+                            return {
+                                u_colors: hexColors.map(getShaderColorFromString),
+                                u_colorsCount: hexColors.length,
+                                u_proportion: 0.45,
+                                u_softness: 1.0,
+                                u_shape: 0,
+                                u_shapeScale: 0.15,
+                                u_distortion: 0.25 + progress * 0.15,
+                                u_swirl: 0.45,
+                                u_swirlIterations: 6,
+                                u_fit: 2,
+                                u_scale: 1,
+                                u_rotation: progress * 24,
+                                u_originX: 0.5,
+                                u_originY: 0.5,
+                                u_offsetX: 0,
+                                u_offsetY: 0,
+                                u_worldWidth: 0,
+                                u_worldHeight: 0
+                            };
+                        }
+                    });
+                }
+
+                if (Shaders.grainGradientFragmentShader) {
+                    availableModes.push({
+                        name: 'Grain',
+                        fragment: Shaders.grainGradientFragmentShader,
+                        speed: 0.07,
+                        buildUniforms: function (hexColors, progress) {
+                            const isDark = document.documentElement.classList.contains('dark');
+                            return {
+                                u_colorBack: getShaderColorFromString(isDark ? '#07131c' : '#eef7f6'),
+                                u_colors: hexColors.map(getShaderColorFromString),
+                                u_colorsCount: hexColors.length,
+                                u_softness: 0.65,
+                                u_intensity: 0.35,
+                                u_noise: 0.18,
+                                u_shape: 0,
+                                u_fit: 2,
+                                u_scale: 1.05,
+                                u_rotation: progress * 20,
+                                u_originX: 0.5,
+                                u_originY: 0.5,
+                                u_offsetX: 0,
+                                u_offsetY: 0,
+                                u_worldWidth: 0,
+                                u_worldHeight: 0
+                            };
+                        }
+                    });
+                }
+
+                if (Shaders.neuroNoiseFragmentShader) {
+                    availableModes.push({
+                        name: 'Neuro',
+                        fragment: Shaders.neuroNoiseFragmentShader,
+                        speed: 0.12,
+                        buildUniforms: function (hexColors, progress) {
+                            const isDark = document.documentElement.classList.contains('dark');
+                            return {
+                                u_colorFront: getShaderColorFromString(isDark ? '#2dd4bf' : '#0f766e'),
+                                u_colorMid: getShaderColorFromString(hexColors[1]),
+                                u_colorBack: getShaderColorFromString(isDark ? '#06101a' : '#eaf5f7'),
+                                u_brightness: isDark ? 0.16 : 0.25,
+                                u_contrast: isDark ? 0.38 : 0.22,
+                                u_fit: 2,
+                                u_scale: 1.15,
+                                u_rotation: progress * 15,
+                                u_originX: 0.5,
+                                u_originY: 0.5,
+                                u_offsetX: 0,
+                                u_offsetY: 0,
+                                u_worldWidth: 0,
+                                u_worldHeight: 0
+                            };
+                        }
+                    });
+                }
+
+                let currentModeIndex = 0;
+                let activeShader = null;
+                let lastScrollProgress = 0;
+
+                function mountShaderMode(index) {
+                    if (!availableModes.length) return;
+                    if (activeShader) {
+                        try { activeShader.dispose(); } catch (e) {}
+                        activeShader = null;
+                    }
+                    shaderHost.innerHTML = '';
+
+                    const mode = availableModes[index % availableModes.length];
+                    const colors = getScrollColors(lastScrollProgress);
+
+                    activeShader = new ShaderMount(
+                        shaderHost,
+                        mode.fragment,
+                        mode.buildUniforms(colors, lastScrollProgress),
+                        undefined,
+                        prefersReduced ? 0 : mode.speed,
+                        0,
+                        1,
+                        1500000
+                    );
+
+                    if (shaderModeLabel) {
+                        shaderModeLabel.textContent = mode.name;
+                    }
+                }
+
+                function refreshShaderUniforms() {
+                    if (!activeShader || !availableModes.length) return;
+                    const mode = availableModes[currentModeIndex % availableModes.length];
+                    const colors = getScrollColors(lastScrollProgress);
+                    activeShader.setUniforms(mode.buildUniforms(colors, lastScrollProgress));
+                }
+
+                mountShaderMode(0);
+
+                let lastAppliedProgress = -1;
+                window.__updatePageShaderScroll = function (progress) {
+                    lastScrollProgress = progress;
+                    if (Math.abs(progress - lastAppliedProgress) > 0.008) {
+                        lastAppliedProgress = progress;
+                        refreshShaderUniforms();
+                    }
+                };
+
+                if (shaderModeBtn && availableModes.length > 1) {
+                    shaderModeBtn.addEventListener('click', function () {
+                        currentModeIndex = (currentModeIndex + 1) % availableModes.length;
+                        mountShaderMode(currentModeIndex);
+                        if (typeof window.__showPortfolioToast === 'function') {
+                            window.__showPortfolioToast('Shader Mode: ' + availableModes[currentModeIndex].name);
+                        }
+                    });
+                }
+
+                new MutationObserver(function () {
+                    refreshShaderUniforms();
+                }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+                window.addEventListener('pagehide', function () {
+                    if (activeShader) activeShader.dispose();
+                }, { once: true });
+            } catch (error) {
+                console.warn('Paper Design WebGL shader fallback active:', error);
+            }
+        }
+    </script>
+</body>
+</html>
